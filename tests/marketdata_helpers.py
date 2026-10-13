@@ -25,21 +25,18 @@ class FixtureTransport(httpx.MockTransport):
         assert "authorization" not in request.headers, "no credentials may be sent"
         self.requests.append(request)
         path = request.url.path
-        for key in (path, (path, frozenset(request.url.params.items()))):
-            if key in self.routes:
-                target = self.routes[key]
-                break
+        params = frozenset(request.url.params.items())
+        param_routes = [
+            v
+            for k, v in self.routes.items()
+            if isinstance(k, tuple) and k[0] == path and k[1] <= params
+        ]
+        if param_routes:
+            target = param_routes[0]
+        elif path in self.routes:
+            target = self.routes[path]
         else:
-            matches = [
-                v
-                for k, v in self.routes.items()
-                if isinstance(k, tuple)
-                and k[0] == path
-                and k[1] <= frozenset(request.url.params.items())
-            ]
-            if not matches:
-                return httpx.Response(404, json={"error": "not found"})
-            target = matches[0]
+            return httpx.Response(404, json={"error": "not found"})
         if callable(target):
             return target(request)
         body = load(target) if isinstance(target, str) else target
