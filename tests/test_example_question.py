@@ -30,7 +30,20 @@ def test_example_question_end_to_end(tmp_path, monkeypatch, config_dir, capsys):
     assert main(["run-question", str(EXAMPLE), "--provider", "mock", *common]) == EXIT_OK
     out = capsys.readouterr().out
     assert "pltr-q3-2026-eps-beat" in out and "status: completed" in out
-    assert main(["resolve", "pltr-q3-2026-eps-beat", "yes", "--db", str(db)]) == EXIT_OK
+    assert (
+        main(
+            [
+                "resolve",
+                "pltr-q3-2026-eps-beat",
+                "yes",
+                "--db",
+                str(db),
+                "--config-dir",
+                str(config_dir),
+            ]
+        )
+        == EXIT_OK
+    )
 
 
 def test_benchmark_stub_is_not_implemented():

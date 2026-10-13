@@ -682,13 +682,13 @@ class Store:
     def closest_quote(
         self, source: str, market_id: str, at: datetime, max_staleness: timedelta
     ) -> ExternalQuote | None:
-        at = _utc(at)
+        at = as_utc(at)
         best = min(
             self.quotes(source, market_id),
-            key=lambda q: abs(_utc(q.timestamp) - at),
+            key=lambda q: abs(as_utc(q.timestamp) - at),
             default=None,
         )
-        if best is None or abs(_utc(best.timestamp) - at) > max_staleness:
+        if best is None or abs(as_utc(best.timestamp) - at) > max_staleness:
             return None
         return best
 
@@ -738,7 +738,7 @@ def _enable_foreign_keys(dbapi_conn, _record) -> None:
     cur.close()
 
 
-def _utc(dt: datetime) -> datetime:
+def as_utc(dt: datetime) -> datetime:
     """SQLite drops tzinfo; every stored timestamp is UTC."""
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 
@@ -747,7 +747,7 @@ def _quote(r: ExternalQuoteRow) -> ExternalQuote:
     return ExternalQuote(
         source=r.source,
         market_id=r.market_id,
-        timestamp=_utc(r.timestamp),
+        timestamp=as_utc(r.timestamp),
         midpoint=r.midpoint,
         best_bid=r.best_bid,
         best_ask=r.best_ask,

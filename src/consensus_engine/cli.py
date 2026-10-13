@@ -2,6 +2,11 @@
 
 consensus-engine run-question questions/example.yaml [--provider mock|openrouter]
 consensus-engine resolve <question_id> yes|no [--note TEXT]
+consensus-engine link-search "<query>" [--question ID]   # read-only market data commands:
+consensus-engine link-add <question_id> polymarket|kalshi <market_id>
+consensus-engine snapshot [--question ID]
+consensus-engine compare <question_id>
+consensus-engine import-markets [--source both]
 """
 
 from __future__ import annotations
@@ -10,14 +15,18 @@ import argparse
 import asyncio
 import sys
 import textwrap
+import uuid
 from pathlib import Path
 
+from consensus_engine import cli_marketdata as md
 from consensus_engine.config import load_config, load_dotenv
 from consensus_engine.llm import MockProvider, Provider
 from consensus_engine.llm.cache import CachedProvider, ResponseCache
+from consensus_engine.marketdata.http import MarketDataError
+from consensus_engine.marketdata.snapshot import as_external_prices
 from consensus_engine.models import Question, Resolution
 from consensus_engine.simulation import SimulationResult, build_agent_specs, run_simulation
-from consensus_engine.store import ResolutionReport, Store, StoreError
+from consensus_engine.store import ResolutionReport, StoreError
 
 DEFAULT_DB = Path("data/consensus.sqlite")
 # Mock runs default to their own database so fake forecasts never touch real bankrolls,
@@ -53,13 +62,63 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--rerun", action="store_true", help="allow another run of a question that has one"
     )
+    run.add_argument(
+        "--market-informed",
+        action="store_true",
+        help="show linked Polymarket/Kalshi prices to agents in trading rounds (scored separately)",
+    )
 
     res = sub.add_parser("resolve", help="record an outcome and settle bankrolls/reputation")
     res.add_argument("question_id")
     res.add_argument("outcome", choices=["yes", "no"])
     res.add_argument("--note", default="")
-    res.add_argument("--db", type=Path, default=DEFAULT_DB, help=f"default: {DEFAULT_DB}")
+    _common(res)
+
+    ls = sub.add_parser("link-search", help="search both venues; confirm links one by one")
+    ls.add_argument("query")
+    ls.add_argument("--question", help="question id to compare criteria against and link to")
+    ls.add_argument("--source", choices=["both", *md.VENUES], default="both")
+    ls.add_argument("--limit", type=int, default=8, help="candidates per venue")
+    _common(ls)
+
+    la = sub.add_parser("link-add", help="link one known market after reviewing its criteria")
+    la.add_argument("question_id")
+    la.add_argument("source", choices=md.VENUES)
+    la.add_argument("market_id")
+    la.add_argument("--note", default="")
+    la.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
+    _common(la)
+
+    sn = sub.add_parser("snapshot", help="store a quote for every linked market (cron-friendly)")
+    sn.add_argument("--question", help="only this question (default: all unresolved linked)")
+    _common(sn)
+
+    cp = sub.add_parser("compare", help="engine vs blind vs Polymarket vs Kalshi for a question")
+    cp.add_argument("question_id")
+    _common(cp)
+
+    im = sub.add_parser("import-markets", help="write open binary markets as candidate questions")
+    im.add_argument("--source", choices=["both", *md.VENUES], default="both")
+    im.add_argument("--limit", type=int, default=25, help="max candidates per venue")
+    im.add_argument("--min-days", type=int, default=2, help="skip markets closing sooner")
+    im.add_argument("--pages", type=int, default=2, help="listing pages to scan per venue")
+    im.add_argument("--out", type=Path, default=Path("questions/candidates"))
+    im.add_argument("--config-dir", type=Path, default=Path("config"))
     return parser
+
+
+def _common(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--db", type=Path, default=DEFAULT_DB, help=f"default: {DEFAULT_DB}")
+    p.add_argument("--config-dir", type=Path, default=Path("config"))
+
+
+COMMANDS = {
+    "link-search": md.cmd_link_search,
+    "link-add": md.cmd_link_add,
+    "snapshot": md.cmd_snapshot,
+    "compare": md.cmd_compare,
+    "import-markets": md.cmd_import_markets,
+}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -67,8 +126,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "run-question":
             return cmd_run_question(args)
-        return cmd_resolve(args)
-    except (CLIError, StoreError, ValueError) as e:
+        if args.command == "resolve":
+            return cmd_resolve(args)
+        return COMMANDS[args.command](args)
+    except (CLIError, StoreError, ValueError, MarketDataError) as e:
         print(f"error: {e}", file=sys.stderr)
         return EXIT_USAGE
 
@@ -95,13 +156,15 @@ def cmd_run_question(args) -> int:
         settings.simulation.rounds = args.rounds
     if args.budget is not None:
         settings.budget.max_usd_per_run = args.budget
+    if args.market_informed:
+        settings.simulation.market_informed = True
 
     if not args.question.exists():
         raise CLIError(f"question file not found: {args.question}")
     question = Question.from_yaml(args.question)
     if args.db is None:
         args.db = MOCK_DB if args.provider == "mock" else DEFAULT_DB
-    store = Store(args.db)
+    store = md.open_store(args.db, settings)
     store.upsert_question(question)
     if store.get_resolution(question.id) is not None:
         raise CLIError(f"question {question.id!r} is already resolved; nothing to forecast")
@@ -111,19 +174,50 @@ def cmd_run_question(args) -> int:
             "positions settle into the same bankrolls, so reruns are opt-in: pass --rerun"
         )
 
+    refs = store.external_refs(question.id)
+    informed = settings.simulation.market_informed
+    if informed and not refs:
+        raise CLIError("market-informed mode needs at least one linked market (see link-search)")
+    snapshotting = bool(refs) and (settings.marketdata.snapshot_on_run or informed)
+
     agents = store.ensure_agents(config)
     specs = build_agent_specs(config, agents)
     provider = make_provider(args, settings.simulation.concurrency)
+    sources = md.SOURCE_FACTORY(settings, md.VENUES) if snapshotting else {}
+    run_id = uuid.uuid4().hex
+    snaps = []
 
     async def go() -> SimulationResult:
         try:
-            return await run_simulation(question, specs, provider, settings)
+            external = None
+            if snapshotting:
+                start = await md.snapshot_question(
+                    store, sources, question.id, run_id=run_id, phase="run_start"
+                )
+                snaps.append(("run start", start))
+                if informed:
+                    external = as_external_prices(start.quotes)
+                    if not external:
+                        raise CLIError("market-informed mode: no linked market returned a price")
+            result = await run_simulation(
+                question, specs, provider, settings, run_id=run_id, external_prices=external
+            )
+            if snapshotting:
+                end = await md.snapshot_question(
+                    store, sources, question.id, run_id=run_id, phase="run_end"
+                )
+                snaps.append(("run end", end))
+            return result
         finally:
             await provider.aclose()
+            await md.close_all(sources)
 
     result = asyncio.run(go())
     store.save_run(result, provider.name, settings.model_dump_json())
     print(format_run(result, provider.name, args.db))
+    for label, snap in snaps:
+        print(f"\nExternal quotes at {label}:")
+        print(md.format_snapshot(snap))
     return EXIT_OK if result.status == "completed" else EXIT_ABORTED
 
 
@@ -142,7 +236,7 @@ def format_run(r: SimulationResult, provider: str, db: Path) -> str:
     else:
         cost = f"${b.spent_usd:.4f} estimated from token counts"
     lines = [
-        f"Run {r.run_id}  [{provider}]  status: {r.status}",
+        f"Run {r.run_id}  [{provider}]  mode: {r.mode}  status: {r.status}",
         f"Question: {r.question.text}",
         f"Resolves: {r.question.resolves_at}   id: {r.question.id}",
         f"Agents: {len(r.participants)} active, {len(r.excluded_agents)} excluded by leakage rule"
@@ -195,7 +289,7 @@ def _path(path: list[float], keep: int = 8) -> str:
 
 
 def cmd_resolve(args) -> int:
-    store = Store(args.db)
+    store = md.open_store(args.db, load_config(args.config_dir).settings)
     report = store.resolve(
         Resolution(question_id=args.question_id, outcome=args.outcome == "yes", note=args.note)
     )
@@ -226,6 +320,14 @@ def format_resolution(rep: ResolutionReport) -> str:
             f"{a.agent_id[:44]:44} {a.p:>6.3f} {a.brier:>7.4f} {a.log_loss:>8.4f}"
             f" {a.payout:>9.1f} {a.bankroll_after:>9.1f} {a.reputation_after:>6.3f}{flag}"
         )
+    if rep.external_scores or rep.external_skipped:
+        lines += ["", "External markets (quote closest to each run's forecast time):"]
+        for e in rep.external_scores:
+            lines.append(
+                f"  {e.source:<11} {e.market_id[:30]:<30} [{e.mode}] p={e.p:.3f}"
+                f" brier={e.brier:.4f} logloss={e.log_loss:.4f}"
+            )
+        lines += [f"  not scored: {s}" for s in rep.external_skipped]
     return "\n".join(lines)
 
 

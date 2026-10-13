@@ -5,11 +5,21 @@ from __future__ import annotations
 import logging
 import re
 from abc import ABC, abstractmethod
+from collections import Counter
 from datetime import UTC, datetime
 
 from consensus_engine.marketdata.models import ExternalMarket, ExternalQuote, Source
 
 log = logging.getLogger("consensus_engine.marketdata")
+
+# Markets skipped for not being plain binary, by (source, reason). Every skip is also logged.
+SKIPPED: Counter[tuple[str, str]] = Counter()
+
+
+def record_skip(source: str, market_id: object, reason: str) -> None:
+    SKIPPED[(source, reason)] += 1
+    log.info("%s: skipping %s (%s)", source, market_id, reason)
+
 
 _WORD = re.compile(r"[a-z0-9]+")
 _STOP = {"the", "will", "and", "for", "with", "what", "than", "from", "this", "that", "above"}

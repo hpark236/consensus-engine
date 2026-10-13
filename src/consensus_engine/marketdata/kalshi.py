@@ -13,9 +13,9 @@ from datetime import UTC, datetime
 
 from consensus_engine.marketdata.base import (
     MarketDataSource,
-    log,
     match_score,
     parse_time,
+    record_skip,
     to_float,
 )
 from consensus_engine.marketdata.http import HTTPCache, NotFound, ReadOnlyHTTP
@@ -46,7 +46,7 @@ def size(m: dict, field: str) -> float | None:
 
 def skip_reason(m: dict) -> str | None:
     if m.get("mve_collection_ticker"):
-        return "multivariate combo market"
+        return "multivariate combo market"  # parlays, not a single binary question
     if m.get("market_type", "binary") != "binary":
         return f"non-binary market type {m.get('market_type')!r}"
     return None
@@ -55,7 +55,7 @@ def skip_reason(m: dict) -> str | None:
 def parse_market(m: dict, event: dict | None = None) -> ExternalMarket | None:
     reason = skip_reason(m)
     if reason:
-        log.info("kalshi: skipping %s (%s)", m.get("ticker"), reason)
+        record_skip("kalshi", m.get("ticker"), reason)
         return None
     event = event or {}
     status_raw = m.get("status", "")

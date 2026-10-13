@@ -14,9 +14,9 @@ from datetime import UTC, datetime
 
 from consensus_engine.marketdata.base import (
     MarketDataSource,
-    log,
     match_score,
     parse_time,
+    record_skip,
     to_float,
 )
 from consensus_engine.marketdata.http import HTTPCache, ReadOnlyHTTP
@@ -45,7 +45,7 @@ def json_list(value: object) -> list:
 def parse_market(m: dict, event: dict | None = None) -> ExternalMarket | None:
     outcomes = json_list(m.get("outcomes"))
     if len(outcomes) != 2:
-        log.info("polymarket: skipping %s (%d outcomes, binary only)", m.get("id"), len(outcomes))
+        record_skip("polymarket", m.get("id"), f"{len(outcomes)} outcomes, binary only")
         return None
     yes_idx = outcomes.index("Yes") if "Yes" in outcomes else 0
     tokens = json_list(m.get("clobTokenIds"))

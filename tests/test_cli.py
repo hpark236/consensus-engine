@@ -23,7 +23,7 @@ def env(tmp_path, monkeypatch, config_dir):
     return q, db, base
 
 
-def test_run_question_then_resolve(env, capsys):
+def test_run_question_then_resolve(env, capsys, config_dir):
     q, db, base = env
     assert main(["run-question", str(q), "--rounds", "2", *base]) == EXIT_OK
     out = capsys.readouterr().out
@@ -32,7 +32,10 @@ def test_run_question_then_resolve(env, capsys):
     assert "Blind round-0 average" in out
     assert "Final rationales:" in out
 
-    assert main(["resolve", "cli-test", "yes", "--db", str(db)]) == EXIT_OK
+    assert (
+        main(["resolve", "cli-test", "yes", "--db", str(db), "--config-dir", str(config_dir)])
+        == EXIT_OK
+    )
     out = capsys.readouterr().out
     assert "Resolved cli-test: YES" in out
     assert "reputation_weighted" in out
@@ -47,13 +50,16 @@ def test_rerun_requires_flag(env, capsys):
     assert main(["run-question", str(q), "--rounds", "1", "--rerun", *base]) == EXIT_OK
 
 
-def test_resolved_question_cannot_be_run_again(env, capsys):
+def test_resolved_question_cannot_be_run_again(env, capsys, config_dir):
     q, db, base = env
     main(["run-question", str(q), "--rounds", "1", *base])
-    main(["resolve", "cli-test", "no", "--db", str(db)])
+    main(["resolve", "cli-test", "no", "--db", str(db), "--config-dir", str(config_dir)])
     assert main(["run-question", str(q), "--rerun", *base]) == EXIT_USAGE
     assert "already resolved" in capsys.readouterr().err
-    assert main(["resolve", "cli-test", "no", "--db", str(db)]) == EXIT_USAGE
+    assert (
+        main(["resolve", "cli-test", "no", "--db", str(db), "--config-dir", str(config_dir)])
+        == EXIT_USAGE
+    )
 
 
 def test_openrouter_without_key_fails_cleanly(env, capsys):
