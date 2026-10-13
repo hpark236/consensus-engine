@@ -27,7 +27,7 @@ from consensus_engine.llm.base import (
     ProviderError,
     request_judgment,
 )
-from consensus_engine.llm.prompts import RoundContext, build_messages
+from consensus_engine.llm.prompts import ExternalPrice, RoundContext, build_messages
 from consensus_engine.models import (
     Agent,
     Forecast,
@@ -119,8 +119,16 @@ async def run_simulation(
     *,
     run_id: str | None = None,
     clock: Callable[[], datetime] = utcnow,
+    external_prices: list[ExternalPrice] | None = None,
 ) -> SimulationResult:
+    """Simulate one question.
+
+    `external_prices` switches on market-informed mode: those public prices are shown to agents
+    in trading rounds (never in the blind round) and the result is tagged so it is scored
+    separately. By default agents see no external prices.
+    """
     run_id = run_id or uuid.uuid4().hex
+    external = tuple(external_prices or ())
     started_at = clock()
     sim = settings.simulation
 
@@ -201,6 +209,7 @@ async def run_simulation(
                     price_path=price_path[-sim.price_path_len :],
                     bankroll=bankrolls[s.agent.id],
                     previous_p=latest[s.agent.id].p if s.agent.id in latest else None,
+                    external=external,
                 )
                 for s in active
             }
@@ -271,6 +280,7 @@ async def run_simulation(
         failures=failures,
         budget=budget,
         error=error,
+        mode="market_informed" if external else "independent",
         final_beliefs=dict(latest),
         reputations={s.agent.id: s.agent.reputation for s in active},
     )

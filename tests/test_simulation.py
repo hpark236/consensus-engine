@@ -181,3 +181,26 @@ def test_all_agents_contaminated_raises():
     old_q = QUESTION.model_copy(update={"resolves_at": date(2025, 1, 1)})
     with pytest.raises(ValueError, match="no eligible agents"):
         simulate(make_config(), question=old_q)
+
+
+def test_market_informed_mode_shows_prices_in_trading_rounds_only():
+    from consensus_engine.llm.prompts import ExternalPrice
+
+    cfg = make_config(rounds=1)
+    mock = MockProvider()
+    specs = build_agent_specs(cfg, make_agents(cfg))
+    ext = [ExternalPrice("polymarket", 0.62, "liquidity $120,000")]
+    res = asyncio.run(run_simulation(QUESTION, specs, mock, cfg.settings, external_prices=ext))
+    assert res.mode == "market_informed"
+    n = len(specs)
+    for _, msgs in mock.calls[:n]:  # blind round
+        assert "Polymarket" not in msgs[-1]["content"]
+    for _, msgs in mock.calls[n:]:
+        assert "- Polymarket: 0.620 (liquidity $120,000)" in msgs[-1]["content"]
+
+
+def test_default_mode_is_independent_and_shows_no_external_prices():
+    mock = MockProvider()
+    res = simulate(make_config(rounds=1), mock)
+    assert res.mode == "independent"
+    assert not any("Public prediction market" in m[-1]["content"] for _, m in mock.calls)

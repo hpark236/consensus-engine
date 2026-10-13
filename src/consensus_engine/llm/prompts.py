@@ -34,6 +34,21 @@ The market price aggregates the other forecasters' trades. Give your own probabi
 the engine sizes your trade from the gap between your probability and the price."""
 
 
+EXTERNAL_PRICES = """\
+Public prediction market prices for this or a closely related question (their resolution \
+criteria may differ from ours; treat them as evidence, not as the answer):
+{lines}"""
+
+
+@dataclass(frozen=True)
+class ExternalPrice:
+    """A public venue price shown to agents in market-informed mode only."""
+
+    source: str
+    probability: float
+    depth: str  # human-readable liquidity, e.g. "liquidity $152,987"
+
+
 @dataclass(frozen=True)
 class RoundContext:
     round: int
@@ -43,6 +58,7 @@ class RoundContext:
     price_path: list[float] = field(default_factory=list)
     bankroll: float | None = None
     previous_p: float | None = None
+    external: tuple[ExternalPrice, ...] = ()
 
     @property
     def blind(self) -> bool:
@@ -74,6 +90,11 @@ def build_messages(question: Question, persona: Persona, ctx: RoundContext) -> l
                 previous="none" if ctx.previous_p is None else f"{ctx.previous_p:.3f}",
             )
         )
+        if ctx.external:
+            lines = "\n".join(
+                f"- {e.source.capitalize()}: {e.probability:.3f} ({e.depth})" for e in ctx.external
+            )
+            parts += ["", EXTERNAL_PRICES.format(lines=lines)]
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": "\n".join(parts)},
