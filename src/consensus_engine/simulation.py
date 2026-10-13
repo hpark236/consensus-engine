@@ -75,6 +75,7 @@ class SimulationResult:
     failures: list[AgentFailure]
     budget: BudgetTracker
     error: str | None = None
+    mode: Literal["independent", "market_informed"] = "independent"
     final_beliefs: dict[str, Forecast] = field(default_factory=dict)
     reputations: dict[str, float] = field(default_factory=dict)
 

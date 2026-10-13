@@ -12,15 +12,16 @@ real money anywhere in this schema.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
-from datetime import date, datetime
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from sqlalchemy import UniqueConstraint, event, text
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 from consensus_engine.config import EngineConfig
-from consensus_engine.models import Agent, Question, Resolution, utcnow
+from consensus_engine.marketdata.models import ExternalMarket, ExternalQuote
+from consensus_engine.models import Agent, ExternalRef, Question, Resolution, utcnow
 from consensus_engine.scoring import (
     CalibrationBucket,
     brier,
@@ -63,6 +64,7 @@ class RunRow(SQLModel, table=True):
     question_id: str = Field(foreign_key="questions.id", index=True)
     provider: str
     status: str
+    mode: str = "independent"  # independent | market_informed
     error: str | None = None
     started_at: datetime
     finished_at: datetime
@@ -155,6 +157,7 @@ class RunScoreRow(SQLModel, table=True):
     run_id: str = Field(index=True)
     question_id: str
     source: str  # market | reputation_weighted | blind_average
+    mode: str = "independent"
     p: float
     outcome: bool
     brier: float
@@ -162,7 +165,88 @@ class RunScoreRow(SQLModel, table=True):
     created_at: datetime
 
 
-_APPEND_ONLY = ("forecasts", "trades")
+class ExternalRefRow(SQLModel, table=True):
+    """A confirmed question -> external market link. Only written after explicit confirmation."""
+
+    __tablename__ = "external_refs"
+    question_id: str = Field(foreign_key="questions.id", primary_key=True)
+    source: str = Field(primary_key=True)
+    market_id: str = Field(primary_key=True)
+    note: str = ""
+    confirmed_at: datetime
+
+
+class ExternalMarketRow(SQLModel, table=True):
+    __tablename__ = "external_markets"
+    source: str = Field(primary_key=True)
+    id: str = Field(primary_key=True)
+    title: str
+    resolution_criteria: str
+    close_date: datetime | None = None
+    status: str
+    outcome: bool | None = None
+    multi_outcome: bool = False
+    url: str | None = None
+    meta_json: str = "{}"
+    fetched_at: datetime
+
+
+class ExternalQuoteRow(SQLModel, table=True):
+    """Observed public prices. Append-only, like forecasts."""
+
+    __tablename__ = "external_quotes"
+    id: int | None = Field(default=None, primary_key=True)
+    source: str = Field(index=True)
+    market_id: str = Field(index=True)
+    question_id: str | None = Field(default=None, index=True)
+    run_id: str | None = Field(default=None, index=True)
+    phase: str = "snapshot"  # run_start | run_end | snapshot
+    timestamp: datetime
+    midpoint: float | None = None
+    best_bid: float | None = None
+    best_ask: float | None = None
+    spread: float | None = None
+    last_price: float | None = None
+    volume: float | None = None
+    liquidity_usd: float | None = None
+    open_interest: float | None = None
+
+
+class ExternalScoreRow(SQLModel, table=True):
+    """An external venue's price scored with the same rules as the engine."""
+
+    __tablename__ = "external_scores"
+    __table_args__ = (UniqueConstraint("run_id", "source", "market_id"),)
+    id: int | None = Field(default=None, primary_key=True)
+    question_id: str = Field(index=True)
+    run_id: str
+    mode: str = "independent"
+    source: str
+    market_id: str
+    forecast_at: datetime
+    quote_at: datetime
+    p: float
+    outcome: bool
+    brier: float
+    log_loss: float
+    created_at: datetime
+
+
+_APPEND_ONLY = ("forecasts", "trades", "external_quotes")
+
+# Columns added after phase 1; create_all does not alter existing tables.
+_ADDED_COLUMNS = (
+    ("runs", "mode", "TEXT NOT NULL DEFAULT 'independent'"),
+    ("run_scores", "mode", "TEXT NOT NULL DEFAULT 'independent'"),
+)
+
+
+def _add_missing_columns(engine) -> None:
+    with engine.begin() as conn:
+        for table, column, ddl in _ADDED_COLUMNS:
+            existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})"))}
+            if column not in existing:
+                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}"))
 
 
 def _install_append_only_triggers(engine) -> None:
@@ -204,18 +288,22 @@ class ResolutionReport:
     outcome: bool
     run_scores: list[RunScoreRow]
     agents: list[AgentSettlement]
+    external_scores: list[ExternalScoreRow] = field(default_factory=list)
+    external_skipped: list[str] = field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- store
 
 
 class Store:
-    def __init__(self, path: Path | str) -> None:
+    def __init__(self, path: Path | str, *, max_quote_staleness_hours: float = 6.0) -> None:
+        self.max_staleness = timedelta(hours=max_quote_staleness_hours)
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.engine = create_engine(f"sqlite:///{path}")
         event.listen(self.engine, "connect", _enable_foreign_keys)
         SQLModel.metadata.create_all(self.engine)
+        _add_missing_columns(self.engine)
         _install_append_only_triggers(self.engine)
 
     def session(self) -> Session:
@@ -230,6 +318,7 @@ class Store:
             if row is None:
                 s.add(QuestionRow(**q.model_dump(exclude={"external_refs"})))
                 s.commit()
+                self._add_yaml_refs(q)
                 return
             same = (
                 row.text == q.text
@@ -303,6 +392,7 @@ class Store:
                     question_id=result.question.id,
                     provider=provider,
                     status=result.status,
+                    mode=result.mode,
                     error=result.error,
                     started_at=result.started_at,
                     finished_at=result.finished_at,
@@ -403,6 +493,7 @@ class Store:
                         run_id=run.id,
                         question_id=qid,
                         source=source,
+                        mode=run.mode,
                         p=p,
                         outcome=outcome,
                         brier=brier(p, outcome),
@@ -457,7 +548,149 @@ class Store:
                 )
             s.commit()
         settlements.sort(key=lambda a: a.log_loss)
-        return ResolutionReport(qid, outcome, run_scores, settlements)
+        ext_scores, skipped = self._score_external(qid, outcome, runs, now)
+        return ResolutionReport(qid, outcome, run_scores, settlements, ext_scores, skipped)
+
+    def _score_external(
+        self, qid: str, outcome: bool, runs: list[RunRow], now: datetime
+    ) -> tuple[list[ExternalScoreRow], list[str]]:
+        """Score each linked market's quote closest to each run's forecast time."""
+        scores, skipped = [], []
+        refs = self.external_refs(qid)
+        with self.session() as s:
+            for run in runs:
+                for ref in refs:
+                    quote = self.closest_quote(
+                        ref.source, ref.market_id, run.finished_at, self.max_staleness
+                    )
+                    if quote is None or quote.probability is None:
+                        skipped.append(
+                            f"{ref.source}:{ref.market_id} for run {run.id[:8]}: no quote within"
+                            f" {self.max_staleness.total_seconds() / 3600:g}h"
+                        )
+                        continue
+                    p = min(max(quote.probability, 0.0), 1.0)
+                    row = ExternalScoreRow(
+                        question_id=qid,
+                        run_id=run.id,
+                        mode=run.mode,
+                        source=ref.source,
+                        market_id=ref.market_id,
+                        forecast_at=run.finished_at,
+                        quote_at=quote.timestamp,
+                        p=p,
+                        outcome=outcome,
+                        brier=brier(p, outcome),
+                        log_loss=log_loss(p, outcome),
+                        created_at=now,
+                    )
+                    s.add(row)
+                    scores.append(row)
+            s.commit()
+        return scores, skipped
+
+    # external markets ----------------------------------------------------------
+
+    def _add_yaml_refs(self, q: Question) -> None:
+        existing = {(r.source, r.market_id) for r in self.external_refs(q.id)}
+        for ref in q.external_refs:
+            if (ref.source, ref.market_id) not in existing:
+                self.add_external_ref(q.id, ref)
+
+    def add_external_ref(self, question_id: str, ref: ExternalRef) -> bool:
+        """Save a confirmed link. Returns False if it already existed."""
+        with self.session() as s:
+            if s.get(QuestionRow, question_id) is None:
+                raise StoreError(f"unknown question {question_id!r}")
+            if s.get(ExternalRefRow, (question_id, ref.source, ref.market_id)) is not None:
+                return False
+            s.add(
+                ExternalRefRow(
+                    question_id=question_id,
+                    source=ref.source,
+                    market_id=ref.market_id,
+                    note=ref.note,
+                    confirmed_at=utcnow(),
+                )
+            )
+            s.commit()
+            return True
+
+    def external_refs(self, question_id: str) -> list[ExternalRef]:
+        with self.session() as s:
+            rows = s.exec(
+                select(ExternalRefRow)
+                .where(ExternalRefRow.question_id == question_id)
+                .order_by(ExternalRefRow.confirmed_at)
+            )
+            return [ExternalRef(source=r.source, market_id=r.market_id, note=r.note) for r in rows]
+
+    def linked_question_ids(self, unresolved_only: bool = True) -> list[str]:
+        with self.session() as s:
+            ids = sorted({r.question_id for r in s.exec(select(ExternalRefRow))})
+            if unresolved_only:
+                ids = [i for i in ids if s.get(ResolutionRow, i) is None]
+            return ids
+
+    def save_external_market(self, m: ExternalMarket) -> None:
+        with self.session() as s:
+            row = s.get(ExternalMarketRow, (m.source, m.id)) or ExternalMarketRow(
+                source=m.source,
+                id=m.id,
+                title=m.title,
+                resolution_criteria=m.resolution_criteria,
+                status=m.status,
+                fetched_at=utcnow(),
+            )
+            row.title, row.resolution_criteria = m.title, m.resolution_criteria
+            row.close_date, row.status, row.outcome = m.close_date, m.status, m.outcome
+            row.multi_outcome, row.url = m.multi_outcome, m.url
+            row.meta_json, row.fetched_at = json.dumps(m.meta), utcnow()
+            s.add(row)
+            s.commit()
+
+    def get_external_market(self, source: str, market_id: str) -> ExternalMarketRow | None:
+        with self.session() as s:
+            return s.get(ExternalMarketRow, (source, market_id))
+
+    def save_quotes(
+        self,
+        quotes: list[ExternalQuote],
+        *,
+        question_id: str | None = None,
+        run_id: str | None = None,
+        phase: str = "snapshot",
+    ) -> None:
+        with self.session() as s:
+            s.add_all(
+                ExternalQuoteRow(
+                    question_id=question_id, run_id=run_id, phase=phase, **q.model_dump()
+                )
+                for q in quotes
+            )
+            s.commit()
+
+    def quotes(self, source: str, market_id: str) -> list[ExternalQuote]:
+        with self.session() as s:
+            rows = s.exec(
+                select(ExternalQuoteRow)
+                .where(ExternalQuoteRow.source == source, ExternalQuoteRow.market_id == market_id)
+                .order_by(ExternalQuoteRow.timestamp)
+            )
+            return [_quote(r) for r in rows]
+
+    def closest_quote(
+        self, source: str, market_id: str, at: datetime, max_staleness: timedelta
+    ) -> ExternalQuote | None:
+        at = _utc(at)
+        best = min(
+            self.quotes(source, market_id),
+            key=lambda q: abs(_utc(q.timestamp) - at),
+            default=None,
+        )
+        if best is None or abs(_utc(best.timestamp) - at) > max_staleness:
+            return None
+        return best
 
     # calibration -------------------------------------------------------------
 
@@ -503,3 +736,24 @@ def _enable_foreign_keys(dbapi_conn, _record) -> None:
     cur = dbapi_conn.cursor()
     cur.execute("PRAGMA foreign_keys = ON")
     cur.close()
+
+
+def _utc(dt: datetime) -> datetime:
+    """SQLite drops tzinfo; every stored timestamp is UTC."""
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
+
+
+def _quote(r: ExternalQuoteRow) -> ExternalQuote:
+    return ExternalQuote(
+        source=r.source,
+        market_id=r.market_id,
+        timestamp=_utc(r.timestamp),
+        midpoint=r.midpoint,
+        best_bid=r.best_bid,
+        best_ask=r.best_ask,
+        spread=r.spread,
+        last_price=r.last_price,
+        volume=r.volume,
+        liquidity_usd=r.liquidity_usd,
+        open_interest=r.open_interest,
+    )

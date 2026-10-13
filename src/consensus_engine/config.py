@@ -45,6 +45,9 @@ class SimulationSettings(BaseModel):
     temperature: float = Field(default=0.5, ge=0, le=2)
     max_tokens: int = Field(default=1500, gt=0)
     concurrency: int = Field(default=8, gt=0)
+    # Off by default: agents must not see external prices. When on, linked Polymarket/Kalshi
+    # prices are shown in trading rounds (never round 0) and the run is scored separately.
+    market_informed: bool = False
 
 
 class LeakageSettings(BaseModel):
@@ -53,6 +56,15 @@ class LeakageSettings(BaseModel):
 
 class BudgetSettings(BaseModel):
     max_usd_per_run: float = Field(default=2.0, gt=0)
+
+
+class MarketDataSettings(BaseModel):
+    snapshot_on_run: bool = True  # quote every linked market at run start and end
+    deep_liquidity_usd: float = Field(default=50_000, ge=0)  # Polymarket order book liquidity
+    deep_open_interest: float = Field(default=50_000, ge=0)  # Kalshi open interest, contracts
+    divergence_flag: float = Field(default=0.10, gt=0, lt=1)
+    max_quote_staleness_hours: float = Field(default=6.0, gt=0)
+    cache_path: str = "data/marketdata_cache.sqlite"
 
 
 class RosterEntry(BaseModel):
@@ -65,6 +77,7 @@ class Settings(BaseModel):
     simulation: SimulationSettings = SimulationSettings()
     leakage: LeakageSettings = LeakageSettings()
     budget: BudgetSettings = BudgetSettings()
+    marketdata: MarketDataSettings = MarketDataSettings()
     roster: list[RosterEntry] = []
 
 

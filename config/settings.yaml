@@ -15,6 +15,9 @@ simulation:
   temperature: 0.5
   max_tokens: 1500            # per call; includes reasoning tokens for reasoning models
   concurrency: 8              # max in-flight LLM calls
+  # Agents never see Polymarket/Kalshi prices unless this is true. Market-informed runs are
+  # stored with mode "market_informed" and scored separately from independent runs.
+  market_informed: false
 
 leakage:
   # exclude: drop agents whose model cutoff is after the question's resolves_at
@@ -23,6 +26,14 @@ leakage:
 
 budget:
   max_usd_per_run: 2.00       # hard cap; the run aborts once estimated spend exceeds it
+
+marketdata:
+  snapshot_on_run: true       # quote linked external markets at run start and run end
+  deep_liquidity_usd: 50000   # Polymarket liquidity at or above this = deep market
+  deep_open_interest: 50000   # Kalshi open interest (contracts) at or above this = deep market
+  divergence_flag: 0.10       # flag when |engine - external| is at least this
+  max_quote_staleness_hours: 6  # external quotes further than this from a forecast are not scored
+  cache_path: data/marketdata_cache.sqlite
 
 # Agent roster. Omit (or leave empty) to use every model x every persona.
 # Each entry is {model: <models.yaml id>, persona: <personas.yaml id>}.
