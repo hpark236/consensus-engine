@@ -1,0 +1,107 @@
+{
+ "cursor": "CgwI-di51gYQ-KGBtAMSMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNlczR0NPR09TMldYU05OUEktUFQ1TDVJQUVQ",
+ "markets": [
+  {
+   "can_close_early": true,
+   "close_time": "2026-10-15T19:00:00Z",
+   "created_time": "2026-10-13T17:38:01.914379Z",
+   "custom_strike": {
+    "Associated Events": "KXUCLBTTS-26OCT13VIKBMU,KXUCLGAME-26OCT13GALBAR,KXUCLGAME-26OCT13INTBRU,KXUCLSPREAD-26OCT13VIKBMU,KXUCLTOTAL-26OCT13ARSLIL,KXUCLTOTAL-26OCT13ATMMUN,KXUCLTOTAL-26OCT13GALBAR",
+    "Associated Market Sides": "no,yes,yes,yes,no,yes,yes",
+    "Associated Markets": "KXUCLBTTS-26OCT13VIKBMU-BTTS,KXUCLGAME-26OCT13GALBAR-BAR,KXUCLGAME-26OCT13INTBRU-INT,KXUCLSPREAD-26OCT13VIKBMU-BMU3,KXUCLTOTAL-26OCT13ARSLIL-4,KXUCLTOTAL-26OCT13ATMMUN-2,KXUCLTOTAL-26OCT13GALBAR-3",
+    "Multivariate Event Ticker": "KXMVECROSSCATEGORY-S2026W3GCOGOS2WXSNNPI"
+   },
+   "event_ticker": "KXMVECROSSCATEGORY-S2026W3GCOGOS2WXSNNPI",
+   "exchange_index": 1,
+   "expected_expiration_time": "2026-10-14T01:00:00Z",
+   "expiration_time": "2026-10-15T19:00:00Z",
+   "expiration_value": "",
+   "is_provisional": true,
+   "last_price_dollars": "0.0000",
+   "latest_expiration_time": "2026-10-15T19:00:00Z",
+   "market_type": "binary",
+   "mve_collection_ticker": "KXMVECROSSCATEGORY-R",
+   "mve_selected_legs": [
+    {
+     "event_ticker": "KXUCLBTTS-26OCT13VIKBMU",
+     "market_ticker": "KXUCLBTTS-26OCT13VIKBMU-BTTS",
+     "side": "no"
+    },
+    {
+     "event_ticker": "KXUCLGAME-26OCT13GALBAR",
+     "market_ticker": "KXUCLGAME-26OCT13GALBAR-BAR",
+     "side": "yes"
+    },
+    {
+     "event_ticker": "KXUCLGAME-26OCT13INTBRU",
+     "market_ticker": "KXUCLGAME-26OCT13INTBRU-INT",
+     "side": "yes"
+    },
+    {
+     "event_ticker": "KXUCLSPREAD-26OCT13VIKBMU",
+     "market_ticker": "KXUCLSPREAD-26OCT13VIKBMU-BMU3",
+     "side": "yes"
+    },
+    {
+     "event_ticker": "KXUCLTOTAL-26OCT13ARSLIL",
+     "market_ticker": "KXUCLTOTAL-26OCT13ARSLIL-4",
+     "side": "no"
+    },
+    {
+     "event_ticker": "KXUCLTOTAL-26OCT13ATMMUN",
+     "market_ticker": "KXUCLTOTAL-26OCT13ATMMUN-2",
+     "side": "yes"
+    },
+    {
+     "event_ticker": "KXUCLTOTAL-26OCT13GALBAR",
+     "market_ticker": "KXUCLTOTAL-26OCT13GALBAR-3",
+     "side": "yes"
+    }
+   ],
+   "no_ask_dollars": "1.0000",
+   "no_bid_dollars": "1.0000",
+   "no_sub_title": "no Both Teams To Score,yes Barcelona,yes Inter,yes Bayern Munich wins by more than 2.5 goals,no Over 3.5 goals scored,yes Over 1.5 goals scored,yes Over 2.5 goals scored",
+   "notional_value_dollars": "1.0000",
+   "open_interest_fp": "0.00",
+   "open_time": "2026-10-13T17:38:01Z",
+   "previous_price_dollars": "0.0000",
+   "previous_yes_ask_dollars": "0.0000",
+   "previous_yes_bid_dollars": "0.0000",
+   "price_level_structure": "center_deci_edge_centi_cent",
+   "price_ranges": [
+    {
+     "end": "0.0100",
+     "start": "0.0000",
+     "step": "0.0001"
+    },
+    {
+     "end": "0.9900",
+     "start": "0.0100",
+     "step": "0.0010"
+    },
+    {
+     "end": "1.0000",
+     "start": "0.9900",
+     "step": "0.0001"
+    }
+   ],
+   "result": "",
+   "rules_primary": "",
+   "rules_secondary": "Kalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+   "settlement_bounds_type": "default",
+   "settlement_timer_seconds": 5,
+   "status": "active",
+   "strike_type": "custom",
+   "ticker": "KXMVECROSSCATEGORY-S2026W3GCOGOS2WXSNNPI-PT5L5IAEP",
+   "title": "no Both Teams To Score,yes Barcelona,yes Inter,yes Bayern Munich wins by more than 2.5 goals,no Over 3.5 goals scored,yes Over 1.5 goals scored,yes Over 2.5 goals scored",
+   "updated_time": "2026-10-13T17:38:02.361024Z",
+   "volume_24h_fp": "0.00",
+   "volume_fp": "0.00",
+   "yes_ask_dollars": "0.0000",
+   "yes_ask_size_fp": "0.00",
+   "yes_bid_dollars": "0.0000",
+   "yes_bid_size_fp": "0.00",
+   "yes_sub_title": "no Both Teams To Score,yes Barcelona,yes Inter,yes Bayern Munich wins by more than 2.5 goals,no Over 3.5 goals scored,yes Over 1.5 goals scored,yes Over 2.5 goals scored"
+  }
+ ]
+}

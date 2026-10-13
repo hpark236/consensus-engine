@@ -1,0 +1,3695 @@
+{
+ "series": [
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIFOOD.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIFOOD.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIFOOD",
+   "title": "CPI on food"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPIYOY.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPIYOY.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "LCPIYOY",
+   "title": "Inflation surge this year"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-09T23:38:39.068982Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXECONSTATCPICORE",
+   "title": "month over month core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-09T23:38:40.296052Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": null,
+   "ticker": "KXCHINACPI",
+   "title": "CPI in China"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.92522Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/euro-area/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXEZCPIYOYF",
+   "title": "Euro Area Inflation Rate YoY Flash"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/COMPARATIVEINFLATION.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/COMPARATIVEINFLATION.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-09-18T16:33:10.563233Z",
+   "settlement_sources": [
+    {
+     "name": " San Francisco Unified School District",
+     "url": "https://www.sfusd.edu/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICOREHEAD",
+   "title": "Core CPI inflation above headline CPI inflation in [month]?"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-09T23:38:38.916668Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXECONSTATCPI",
+   "title": "month over month inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.415367Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXUSGASCPI",
+   "title": "US gasoline CPI in [month]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTATPERIOD.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTATPERIOD.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXPPICPI",
+   "title": "PPI YoY exceeds CPI YoY for [time period]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Companies"
+   ],
+   "category": "Companies",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/MERCHLIST.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/MERCHLIST.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-09-29T17:19:02.307426Z",
+   "settlement_sources": [
+    {
+     "name": "official  mobile applications",
+     "url": "https://kalshi.com/"
+    }
+   ],
+   "tags": null,
+   "ticker": "KXMERCHLISTPALANTIR",
+   "title": "Palantir merch"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPISHELTER.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPISHELTER.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Housing",
+    "Inflation"
+   ],
+   "ticker": "KXCPISHELTER",
+   "title": "CPI on shelter"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-09T23:38:39.099568Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCOREUND",
+   "title": "Will Core CPI fall below x.x% in 2026?"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPICOREYOY",
+   "title": "Core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "LCPIMIN",
+   "title": "High inflation ends"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/COMPARATIVEINFLATION.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/COMPARATIVEINFLATION.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-09-18T16:43:04.29347Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICOREHEADMOM",
+   "title": "MoM core CPI above headline CPI in [month]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-09T23:38:39.785363Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXPPIVSCPI",
+   "title": "PPI YoY exceeds CPI YoY for [time period]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/USEDCAR.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/USEDCAR.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXUSEDCAR",
+   "title": "US CPI print on used cars"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIDELAY.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIDELAY.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIDELAY",
+   "title": "CPI data released"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-09T23:38:40.21205Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXECONSTATCORECPIYOY",
+   "title": "year over year core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Politics"
+   ],
+   "category": "Politics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/AGENCYANNOUNCE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/AGENCYANNOUNCE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-12T14:42:01.146215Z",
+   "settlement_sources": [
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    },
+    {
+     "name": "the Federal Register",
+     "url": "https://www.federalregister.gov/"
+    },
+    {
+     "name": "The Information",
+     "url": "https://www.theinformation.com"
+    },
+    {
+     "name": "MSNBC",
+     "url": "https://www.msnbc.com/"
+    },
+    {
+     "name": "the White House",
+     "url": "https://www.whitehouse.gov/"
+    },
+    {
+     "name": "CBS",
+     "url": "https://www.cbsnews.com/"
+    },
+    {
+     "name": "social media of the White House and the President of the United States",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/"
+    },
+    {
+     "name": "CNN",
+     "url": "https://www.cnn.com/"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com"
+    },
+    {
+     "name": "The New York Times",
+     "url": "https://www.nytimes.com/"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/"
+    },
+    {
+     "name": "government agency",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "Semafor",
+     "url": "https://semafor.com"
+    },
+    {
+     "name": "Politico",
+     "url": "https://www.politico.com"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    }
+   ],
+   "tags": null,
+   "ticker": "KXRELEASECPI",
+   "title": "Will the BLS release October CPI data?"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CORECPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CORECPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:03:17.121253Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICORE",
+   "title": "CPI core"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.358887Z",
+   "settlement_sources": [
+    {
+     "name": "Truflation US CPI Gasoline Price Index",
+     "url": "https://truflation.com/marketplace/gasoline-index"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXTRUFGAS",
+   "title": "Truflation US CPI Gasoline Price Index"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICN",
+   "title": "China inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CORECPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CORECPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPICORE",
+   "title": "CPI core"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIGAS.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIGAS.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIGAS",
+   "title": "CPI on gas"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.587413Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/japan/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXJPCPIYOY",
+   "title": "Japan Inflation Rate YoY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "daily",
+   "last_updated_ts": "2026-10-09T23:38:38.830265Z",
+   "settlement_sources": [
+    {
+     "name": "Truflation",
+     "url": "https://truflation.com/marketplace/us-inflation-rate"
+    }
+   ],
+   "tags": null,
+   "ticker": "KXTRUFCPI",
+   "title": "Truflation US CPI Inflation Index"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:40.347137Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXTOBACCPI",
+   "title": "Tobacco CPI higher in [month]?"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "ACPICORE",
+   "title": "Annual core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-09T23:38:39.465667Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXTRUFCPIYE",
+   "title": "Truflation U.S. CPI Inflation Index EOY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPIYOY.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPIYOY.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXLCPIYOY",
+   "title": "Inflation surge this year"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPISHELTER.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPISHELTER.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Housing",
+    "Inflation"
+   ],
+   "ticker": "CPISHELTER",
+   "title": "CPI on shelter"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ACPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ACPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "ACPICORE-",
+   "title": "US annual core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.589915Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXSHELTERCPI",
+   "title": "US shelter CPI in [month]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-08-29T22:03:17.121253Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIYOYBANK",
+   "title": "Inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-05T16:02:10.235965Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXLCPIMAX",
+   "title": "Inflation surge"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPI",
+   "title": "CPI"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ACPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ACPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "ACPI",
+   "title": "US annual inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:35:19.037266Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "WCPI-RU",
+   "title": "Russian inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:03:17.121253Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXACPICORE",
+   "title": "Annual core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIGAS.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIGAS.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIGAS",
+   "title": "CPI on gas"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTATB.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTATB.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T05:55:15.493494Z",
+   "settlement_sources": [
+    {
+     "name": "BLS - CPI-U",
+     "url": "https://www.bls.gov/news.release/cpi.t01.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIELECYOY",
+   "title": "U.S. electricity inflation YoY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIDELAY.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIDELAY.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIDELAY",
+   "title": "CPI data released"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPIYOY.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPIYOY.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "LCPIMAXYOY",
+   "title": "Inflation surge this year"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ACPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ACPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-08T22:56:57.142006Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXACPICORE-",
+   "title": "US annual core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.089468Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/italy/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXITCPIPREL",
+   "title": "Italy Inflation Rate YoY Prel"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/QUARTERKPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/QUARTERKPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-01T22:32:33.425032Z",
+   "settlement_sources": [
+    {
+     "name": "Fiscal.ai",
+     "url": "https://fiscal.ai"
+    }
+   ],
+   "tags": [
+    "Companies",
+    "KPIs"
+   ],
+   "ticker": "KXPLTR",
+   "title": "Palantir KPI"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:03:17.121253Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICOREYOY",
+   "title": "Core inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIAR",
+   "title": "Argentina inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIEU",
+   "title": "Euro area inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.654493Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/germany/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXDECPIPREL",
+   "title": "Germany Inflation Rate YoY Prel"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ACPICORE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ACPICORE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-08T22:56:57.153469Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICOREA",
+   "title": "Core CPI annually"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIAPPAREL.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIAPPAREL.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIAPPAREL",
+   "title": "CPI on apparel"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:40.532462Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXUSEDCARCPI",
+   "title": "US used cars and trucks CPI in [month]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CORECPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CORECPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-08-29T22:03:17.121253Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICORE220",
+   "title": "Will the BLS Core CPI YoY print below 2.20% "
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIAPPAREL.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIAPPAREL.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIAPPAREL",
+   "title": "CPI on apparel"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ANNUALKPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ANNUALKPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-06T21:48:54.270338Z",
+   "settlement_sources": [
+    {
+     "name": "Fiscal.ai",
+     "url": "https://fiscal.ai"
+    }
+   ],
+   "tags": [
+    "KPIs"
+   ],
+   "ticker": "KXPLTRA",
+   "title": "Palantir KPI"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.85194Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/canada/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCACPIYOY",
+   "title": "Canada Inflation Rate YoY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.848203Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXIRANCPI",
+   "title": "Iran CPI in month"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-09T23:38:38.690744Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXECONSTATCPIYOY",
+   "title": "year over year inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "LCPIMAX",
+   "title": "Inflation surge"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIEU",
+   "title": "Euro area inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.87706Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/france/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXFRCPIPREL",
+   "title": "France Inflation Rate YoY Prel "
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.980606Z",
+   "settlement_sources": [
+    {
+     "name": "Truflation",
+     "url": "https://truflation.com/marketplace/eggs-index"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXTRUFEGGS",
+   "title": "Truflation US CPI Eggs Index"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-05T16:02:10.244526Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXLCPIMIN",
+   "title": "High inflation ends"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/USEDCAR.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/USEDCAR.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIUSEDCAR",
+   "title": "CPI on used cars"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.304365Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/united-kingdom/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXUKCPIYOY",
+   "title": "United Kingdom Inflation Rate YoY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXWCPI-TR",
+   "title": "Turkey inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPIFOOD.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPIFOOD.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIFOOD",
+   "title": "CPI on food"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Politics"
+   ],
+   "category": "Politics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/REPORTTOPIC.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/REPORTTOPIC.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-12T16:58:08.976635Z",
+   "settlement_sources": [
+    {
+     "name": "South China Morning Post",
+     "url": "https://www.scmp.com"
+    },
+    {
+     "name": "the New York Times",
+     "url": "https://www.nytimes.com"
+    },
+    {
+     "name": "CBC",
+     "url": "https://newsinteractives.cbc.ca/elections/poll-tracker/canada/"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com/"
+    },
+    {
+     "name": "MSNBC",
+     "url": "https://www.msnbc.com/"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com/news"
+    },
+    {
+     "name": "The Information",
+     "url": "https://www.theinformation.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com"
+    },
+    {
+     "name": "NHS England",
+     "url": "https://www.england.nhs.uk/"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.com/"
+    },
+    {
+     "name": "CNN",
+     "url": "https://www.cnn.com/"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://theguardian.com"
+    },
+    {
+     "name": "ABC News Australia",
+     "url": "http://www.abc.net.au/news/"
+    },
+    {
+     "name": "Semafor",
+     "url": "https://semafor.com"
+    },
+    {
+     "name": "Department of Health and Social Care",
+     "url": "https://www.gov.uk/government/organisations/department-of-health-and-social-care"
+    },
+    {
+     "name": "Politico",
+     "url": "https://www.politico.com"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "CBS",
+     "url": "https://www.cbsnews.com/"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    }
+   ],
+   "tags": [
+    "International"
+   ],
+   "ticker": "KXNHSPLTRBREAK",
+   "title": "NHS Palantir break clause"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-09T23:38:39.631783Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXUSCPIYEAR",
+   "title": "U.S. headline inflation at year end"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIYOY",
+   "title": "Inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIAR",
+   "title": "Argentina inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/YOYCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:03:17.121253Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPIYOY",
+   "title": "Inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/USEDCAR.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/USEDCAR.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPIUSEDCAR",
+   "title": "CPI on used cars"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-13T14:35:44.907407Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPI",
+   "title": "CPI"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "CPICN",
+   "title": "China inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Companies"
+   ],
+   "category": "Companies",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ORGVISIT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ORGVISIT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-05T16:03:09.980796Z",
+   "settlement_sources": [
+    {
+     "name": "official websites and social media accounts of  and ",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com/"
+    },
+    {
+     "name": "The Information",
+     "url": "https://www.theinformation.com/"
+    },
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com"
+    },
+    {
+     "name": "Financial Times",
+     "url": "https://ft.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "PR Newswire",
+     "url": "https://www.prnewswire.com"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "CNN",
+     "url": "https://www.cnn.com"
+    },
+    {
+     "name": "Politico",
+     "url": "https://www.politico.com"
+    },
+    {
+     "name": "MSNBC",
+     "url": "https://www.msnbc.com"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    },
+    {
+     "name": "The New York Times",
+     "url": "https://www.nytimes.com"
+    }
+   ],
+   "tags": null,
+   "ticker": "KXNYTVISITPALANTIR",
+   "title": "NYT visits Palantir"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:35:19.037266Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "WCPI-TR",
+   "title": "Turkey inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTATB.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTATB.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-09T05:55:15.530472Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Bank of New York",
+     "url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXGROCERYCPI",
+   "title": "Grocery CPI YoY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Mentions"
+   ],
+   "category": "Mentions",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/EARNINGSMENTION.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/EARNINGSMENTION.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-01T17:23:40.061969Z",
+   "settlement_sources": [
+    {
+     "name": "Palantir Technologies Inc. Investor Events",
+     "url": "https://investors.palantir.com/events"
+    }
+   ],
+   "tags": [
+    "Earnings"
+   ],
+   "ticker": "KXEARNINGSMENTIONPLTR",
+   "title": "Palantir earnings mention"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WCPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WCPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve Economic Data",
+     "url": "https://fred.stlouisfed.org/categories/32266"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXWCPI-RU",
+   "title": "Russian inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:39.834299Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics- Employment Situation",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics- Consumer Price Index",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXAIRFARECPI",
+   "title": "US airline fares CPI in [month]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/LCPIYOY.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/LCPIYOY.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXLCPIMAXYOY",
+   "title": "Inflation surge this year"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ACPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ACPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXACPI",
+   "title": "US annual inflation"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:40.575688Z",
+   "settlement_sources": [
+    {
+     "name": "Truflation US CPI Housing Inflation Index",
+     "url": "https://truflation.com/marketplace/truflation-housing-index"
+    }
+   ],
+   "tags": [
+    "Housing"
+   ],
+   "ticker": "KXTRUFHOUCPI",
+   "title": "Truflation US CPI Housing Inflation Index"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:40.021557Z",
+   "settlement_sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/china/inflation-cpi"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCHCPIYOY",
+   "title": "China Inflation Rate YoY"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTATB.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTATB.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T05:55:15.501133Z",
+   "settlement_sources": [
+    {
+     "name": "BLS - CPI-U",
+     "url": "https://www.bls.gov/news.release/cpi.t01.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICOREGOODSMOM",
+   "title": "Core goods CPI MoM"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-09T23:38:38.59737Z",
+   "settlement_sources": [
+    {
+     "name": "BLS - CPI-U",
+     "url": "https://www.bls.gov/news.release/cpi.t01.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPINDEX",
+   "title": "CPI-U index in [month]"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract.",
+    "Cabinet members and their immediate staff.",
+    "Federal Reserve Board members and regional Fed presidents.",
+    "Members of Congress and their senior staff.",
+    "White House senior staff and advisors.",
+    "Heads of relevant federal agencies referenced in components.",
+    "Employees of Bureau of Labor Statistics, Bureau of Economic Analysis, Census Bureau.",
+    "Employees with pre-release access to economic data.",
+    "Federal statistical agency employees involved in data compilation.",
+    "Contractors with access to embargoed data.",
+    "Campaign managers and senior campaign staff for referenced candidates.",
+    "Political party leadership if election/appointment components included.",
+    "Judicial clerks if Supreme Court components included.",
+    "Congressional committee staff for relevant committees.",
+    "Journalists with embargo access to referenced data.",
+    "Employees of Source Agencies who cover relevant beats.",
+    "Political polling organization employees if polling components included.",
+    "Foreign government officials involved in treaty/agreement negotiations (if applicable).",
+    "Diplomatic staff with knowledge of agreement timing.",
+    "International organization employees (IMF, World Bank, UN) if relevant.",
+    "Immediate family members of all above categories.",
+    "Household members of prohibited persons.",
+    "Any candidate currently listed as a market within this event"
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/POLITICALECONOMICEVENTS.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/POLITICALECONOMICEVENTS.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-10-08T22:24:10.388957Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    },
+    {
+     "name": "Federal Reserve Board of Governors",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "KXCPICOMBO",
+   "title": "CPI Combo"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/QUARTERKPI.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/QUARTERKPI.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-01T22:32:32.74608Z",
+   "settlement_sources": [
+    {
+     "name": "company",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "Fox Business",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "MarketWatch",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "federal government financial regulatory authorities",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com/news"
+    },
+    {
+     "name": "official investor relations website of company",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "Yahoo Finance",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "Seeking Alpha",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "Barron's",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/"
+    },
+    {
+     "name": "Financial Times",
+     "url": "https://www.ft.com"
+    },
+    {
+     "name": "The New York Times",
+     "url": "https://www.nytimes.com"
+    }
+   ],
+   "tags": [
+    "Companies",
+    "KPIs"
+   ],
+   "ticker": "KXPALANTIR",
+   "title": "Palantir"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/USEDCAR.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/USEDCAR.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-08-29T22:35:19.037266Z",
+   "settlement_sources": [
+    {
+     "name": "Bureau of Labor Statistics",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ],
+   "tags": [
+    "Inflation"
+   ],
+   "ticker": "USEDCAR",
+   "title": "US CPI print on used cars"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Politics"
+   ],
+   "category": "Politics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/VAXMAND.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/VAXMAND.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-09-29T17:19:02.307426Z",
+   "settlement_sources": [
+    {
+     "name": "Federal District and Appellate Courts",
+     "url": "https://www.uscourts.gov/court-records/find-case-pacer"
+    },
+    {
+     "name": "Supreme Court",
+     "url": "https://www.supremecourt.gov"
+    }
+   ],
+   "tags": null,
+   "ticker": "VAXMAND",
+   "title": "COVID vax mandate"
+  },
+  {
+   "additional_prohibitions": [
+    "Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff of the specific sport in <event> rather than the league/association as a whole (e.g., if the Division I Gonzaga Men\u2019s Basketball Team is playing in <event>, this prohibition will restrict trades by current players/coaches/staff on NCAA Basketball, rather than all current players/coaches/staff in any NCAA sport).",
+    "Paid employees of the league and league participants",
+    "Owners of teams and the league",
+    "and household members and immediate family of all above",
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Sports"
+   ],
+   "category": "Sports",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/SOCCERWHOSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/SOCCERWHOSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-06T13:43:04.901191Z",
+   "settlement_sources": [
+    {
+     "name": "FIFA",
+     "url": "https://www.fifa.com"
+    }
+   ],
+   "tags": [
+    "Soccer"
+   ],
+   "ticker": "KXGERSCBTTS",
+   "title": "BTTS"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Politics"
+   ],
+   "category": "Politics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/538APPROVE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/538APPROVE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "FiveThirtyEight",
+     "url": "https://projects.fivethirtyeight.com/biden-approval-rating/?cid=rrpromo"
+    }
+   ],
+   "tags": [
+    "Approval ratings",
+    "Biden"
+   ],
+   "ticker": "538APPROVEY",
+   "title": "President 538 approval rating yearly"
+  },
+  {
+   "additional_prohibitions": [
+    "Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff of the specific sport in <event> rather than the league/association as a whole (e.g., if the Division I Gonzaga Men\u2019s Basketball Team is playing in <event>, this prohibition will restrict trades by current players/coaches/staff on NCAA Basketball, rather than all current players/coaches/staff in any NCAA sport).",
+    "Paid employees of the league and league participants",
+    "Owners of teams and the league",
+    "and household members and immediate family of all above",
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Sports"
+   ],
+   "category": "Sports",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/NFL.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/NFL.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "annual",
+   "last_updated_ts": "2026-09-30T21:38:27.698772Z",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nfl.com/"
+    }
+   ],
+   "tags": [
+    "Football"
+   ],
+   "ticker": "KXNFLNFCCHAMP",
+   "title": "National Football Conference Champion"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Transportation"
+   ],
+   "category": "Transportation",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/BOEING737MAX9.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/BOEING737MAX9.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "FAA",
+     "url": "https://www.faa.gov/newsroom/updates-grounding-boeing-737-max-9-aircraft"
+    }
+   ],
+   "tags": [
+    "Airlines & aviation"
+   ],
+   "ticker": "BOEING737MAX9",
+   "title": "737 Max 9 un-grounded"
+  },
+  {
+   "additional_prohibitions": [
+    "Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff of the specific sport in <event> rather than the league/association as a whole (e.g., if the Division I Gonzaga Men\u2019s Basketball Team is playing in <event>, this prohibition will restrict trades by current players/coaches/staff on NCAA Basketball, rather than all current players/coaches/staff in any NCAA sport).",
+    "Paid employees of the league and league participants",
+    "Owners of teams and the league",
+    "and household members and immediate family of all above",
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Sports"
+   ],
+   "category": "Sports",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/GROUPWINNER.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GROUPWINNER.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-09-23T17:38:23.6726Z",
+   "settlement_sources": [
+    {
+     "name": "FIFA",
+     "url": "https://www.fifa.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "tags": [
+    "Soccer"
+   ],
+   "ticker": "KXCLUBWCGG",
+   "title": "Club World Club Group G"
+  },
+  {
+   "additional_prohibitions": [
+    "Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff of the specific sport in <event> rather than the league/association as a whole (e.g., if the Division I Gonzaga Men\u2019s Basketball Team is playing in <event>, this prohibition will restrict trades by current players/coaches/staff on NCAA Basketball, rather than all current players/coaches/staff in any NCAA sport).",
+    "Paid employees of the league and league participants",
+    "Owners of teams and the league",
+    "and household members and immediate family of all above",
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Sports"
+   ],
+   "category": "Sports",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/MLBWINS.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/MLBWINS.pdf",
+   "exchange_index": 3,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-09-16T00:34:50.826745Z",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/"
+    }
+   ],
+   "tags": [
+    "Baseball"
+   ],
+   "ticker": "KXMLBWINS-MIA",
+   "title": "Pro baseball wins Miami"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/AAADIESEL.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/AAADIESEL.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-09-04T17:36:54.525397Z",
+   "settlement_sources": [
+    {
+     "name": "AAA",
+     "url": "https://gasprices.aaa.com/"
+    }
+   ],
+   "tags": [
+    "Oil and energy"
+   ],
+   "ticker": "KXDIESELMINY",
+   "title": "Lowest U.S. diesel price by year"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract.",
+    "Any candidate currently listed as a market within this event."
+   ],
+   "categories": [
+    "Elections"
+   ],
+   "category": "Elections",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/POLITICALSTAT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/POLITICALSTAT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-13T17:24:16.047568Z",
+   "settlement_sources": [
+    {
+     "name": "Decision Desk HQ",
+     "url": "https://decisiondeskhq.com/results/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    }
+   ],
+   "tags": [
+    "Senate",
+    "US Elections"
+   ],
+   "ticker": "KXTPSENATEMAX",
+   "title": "Highest third-party Senate vote share"
+  },
+  {
+   "additional_prohibitions": [
+    "Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff of the specific sport in <event> rather than the league/association as a whole (e.g., if the Division I Gonzaga Men\u2019s Basketball Team is playing in <event>, this prohibition will restrict trades by current players/coaches/staff on NCAA Basketball, rather than all current players/coaches/staff in any NCAA sport).",
+    "Paid employees of the league and league participants",
+    "Owners of teams and the league",
+    "and household members and immediate family of all above",
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Sports"
+   ],
+   "category": "Sports",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/HOCKEYTOTALS.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/HOCKEYTOTALS.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-10T00:37:49.335356Z",
+   "settlement_sources": [
+    {
+     "name": "NHL",
+     "url": "https://www.nhl.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "tags": [
+    "Hockey"
+   ],
+   "ticker": "KXNHL3PTOTAL",
+   "title": "3rd Period Total"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Climate and Weather"
+   ],
+   "category": "Climate and Weather",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/HURPATH.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/HURPATH.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-06T22:25:40.572892Z",
+   "settlement_sources": [
+    {
+     "name": "AccuWeather",
+     "url": "https://www.accuweather.com"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/"
+    },
+    {
+     "name": "Associated Press",
+     "url": "https://apnews.com"
+    },
+    {
+     "name": "National Oceanic and Atmospheric Administration",
+     "url": "https://www.noaa.gov/"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "the National Hurricane Center",
+     "url": "https://www.nhc.noaa.gov"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "National Weather Service",
+     "url": "https://www.weather.gov/wrh/climate?wfo=crp"
+    },
+    {
+     "name": "CNN Weather",
+     "url": "https://weather.com/"
+    },
+    {
+     "name": "The New York Times",
+     "url": "https://www.nytimes.com/"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com"
+    },
+    {
+     "name": "The Weather Channel",
+     "url": "https://weather.com"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    }
+   ],
+   "tags": [
+    "Hurricanes"
+   ],
+   "ticker": "KXHURPATHHAWAII",
+   "title": "HURRICANE HITS HAWAII"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Politics"
+   ],
+   "category": "Politics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/JUDGES.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/JUDGES.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-09-29T17:19:02.307426Z",
+   "settlement_sources": [
+    {
+     "name": "Library of Congress",
+     "url": "https://www.congress.gov/"
+    }
+   ],
+   "tags": null,
+   "ticker": "KXJUDGES",
+   "title": "Judges Act"
+  },
+  {
+   "additional_prohibitions": [
+    "Holders of federal and statewide public office.",
+    "Anyone working in a vote-tallying capacity, or who has the potential ability to observe official vote counts before they are public.",
+    "Anyone working in a vote-tallying capacity.",
+    "Third-party vendors and contractors (and employees thereof) of Presidential campaigns.",
+    "Paid employees of Democratic and Republican Party organizations, such as the Democratic Congressional Campaign Committee or the Republican National Committee.",
+    "Paid employees of Political Action Committees (PACs) and \"Super PACs\" (independent expenditure only political committees).",
+    "Paid employees of major polling organizations. This prohibition does not apply to all employees of an organization that contains a polling division (e.g. the prohibition does not apply to all employees of Quinnipiac University despite the presence of Quinnipiac University\u2019s polling division). The Exchange shall determine which polling organizations constitute \"major\" and may modify that determination at any time, and will post publicly a list of those organizations on its website.",
+    "Employees of Decision Desks at major media organizations (including, but not necessarily exclusive to, Fox News, ABC News, AP, CNN, CBS News, Decision Desk HQ and NBC News). The Exchange shall determine which media organizations constitute \"major\" and may modify that determination at any time, and will post publicly a list of those organizations on its website.",
+    "All Electors who may cast ballots in connection with the determination of the President and/or Vice-President of the United States",
+    "All staff of the U.S. House of Representatives and its members.",
+    "All staff of the U.S. Senate and its members.",
+    "All staff of the Office of the President of the United States",
+    "All staff of the Office of the Vice President of the United States",
+    "All staff of the U.S. Supreme Court and its Justices"
+   ],
+   "categories": [
+    "Elections"
+   ],
+   "category": "Elections",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/PRESPARTYDISTRICT.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/PRESPARTYDISTRICT.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-10-07T01:15:45.658129Z",
+   "settlement_sources": [
+    {
+     "name": "United States Congress",
+     "url": "https://www.congress.gov/"
+    }
+   ],
+   "tags": [
+    "US Elections"
+   ],
+   "ticker": "PRESPARTYNE1",
+   "title": "NE-1 presidential winner"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract.",
+    "Any candidate currently listed as a market within this event"
+   ],
+   "categories": [
+    "Elections"
+   ],
+   "category": "Elections",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/ENDORSE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ENDORSE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-09T05:35:43.44694Z",
+   "settlement_sources": [
+    {
+     "name": "official social media accounts controlled by ",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "official campaign announcements from ",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "MSNBC",
+     "url": "https://www.msnbc.com"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    },
+    {
+     "name": "Politico EU",
+     "url": "https://www.politico.eu/europe-poll-of-polls/united-kingdom/#starmer-approval"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com"
+    },
+    {
+     "name": "CNN",
+     "url": "https://www.cnn.com/"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com"
+    },
+    {
+     "name": "Politico",
+     "url": "https://www.politico.com"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "official statements from organizations where  holds a leadership position",
+     "url": "https://kalshi.com/"
+    },
+    {
+     "name": "CBS",
+     "url": "https://www.cbsnews.com/"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com/news"
+    },
+    {
+     "name": "The New York Times",
+     "url": "https://www.nytimes.com"
+    }
+   ],
+   "tags": [
+    "US Elections"
+   ],
+   "ticker": "KXENDORSEADAMSACKMAN",
+   "title": "ACKMAN and ADAMS"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Politics"
+   ],
+   "category": "Politics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CFPB.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CFPB.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-08-29T22:27:15.071958Z",
+   "settlement_sources": [
+    {
+     "name": "Supreme Court",
+     "url": "https://www.supremecourt.gov"
+    }
+   ],
+   "tags": [
+    "SCOTUS & courts"
+   ],
+   "ticker": "KXCFPB",
+   "title": "SCOTUS considers CFPB unconstitutional"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Science and Technology"
+   ],
+   "category": "Science and Technology",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WEBB.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WEBB.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-09-29T17:19:02.307426Z",
+   "settlement_sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.jwst.nasa.gov/index.html"
+    }
+   ],
+   "tags": null,
+   "ticker": "WEBB",
+   "title": "Webb Telescope launch"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CARBONARC.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CARBONARC.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-10-07T21:07:33.189044Z",
+   "settlement_sources": [
+    {
+     "name": "Carbon Arc",
+     "url": "https://www.carbonarc.co/prisms?prism=6b6a9ebb-6bd8-42f2-a62e-8740dd0f6985&entity=Facebook"
+    }
+   ],
+   "tags": [
+    "App Downloads"
+   ],
+   "ticker": "KXFACEBOOKAPP",
+   "title": "Facebook app downloads"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/WHENIPO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/WHENIPO.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-09-16T19:07:57.278793Z",
+   "settlement_sources": [
+    {
+     "name": "the New York Times",
+     "url": "https://www.nytimes.com"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    },
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "Financial Times",
+     "url": "https://www.ft.com"
+    },
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk"
+    }
+   ],
+   "tags": [
+    "IPOs",
+    "Companies"
+   ],
+   "ticker": "KXIPOSTARLINK",
+   "title": "When will starlink IPO"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/NOBEL.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/NOBEL.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-10-06T21:48:52.767423Z",
+   "settlement_sources": [
+    {
+     "name": "Nobel Foundation",
+     "url": "https://www.nobelprize.org"
+    }
+   ],
+   "tags": [
+    "Physics & Math"
+   ],
+   "ticker": "KXNOBELECON",
+   "title": "Nobel Economics prize"
+  },
+  {
+   "additional_prohibitions": [
+    "Current players, coaches, and staff of the league, association, or organization(s) governing the event. For college leagues/associations specifically, or where otherwise appropriate (as identified by the Exchange), this applies to current players/coaches/staff of the specific sport in <event> rather than the league/association as a whole (e.g., if the Division I Gonzaga Men\u2019s Basketball Team is playing in <event>, this prohibition will restrict trades by current players/coaches/staff on NCAA Basketball, rather than all current players/coaches/staff in any NCAA sport).",
+    "Paid employees of the league and league participants",
+    "Owners of teams and the league",
+    "and household members and immediate family of all above",
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Sports"
+   ],
+   "category": "Sports",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/SOCCERADVANCE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/SOCCERADVANCE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "custom",
+   "last_updated_ts": "2026-09-16T00:34:50.826745Z",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    },
+    {
+     "name": "FIFA",
+     "url": "https://www.fifa.com"
+    }
+   ],
+   "tags": [
+    "Soccer"
+   ],
+   "ticker": "KXLALIGAADVANCE",
+   "title": "To Advance"
+  }
+ ]
+}

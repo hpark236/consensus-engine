@@ -1,0 +1,351 @@
+{
+ "cursor": "CgYI8JHtswkSDktYRVJVUFRTVVBFUi0w",
+ "events": [
+  {
+   "category": "Climate and Weather",
+   "collateral_return_type": "",
+   "event_ticker": "KXWARMING-50",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-08-28T21:56:21.220592Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2050-01-01T04:59:00Z",
+     "created_time": "2025-06-05T16:28:27.496599Z",
+     "early_close_condition": "This market will close and expire early if the event occurs.",
+     "event_ticker": "KXWARMING-50",
+     "exchange_index": 0,
+     "expected_expiration_time": "2050-01-01T15:00:00Z",
+     "expiration_time": "2050-01-08T15:00:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.6400",
+     "latest_expiration_time": "2050-01-08T15:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.3600",
+     "no_bid_dollars": "0.3200",
+     "no_sub_title": "Before 2050",
+     "notional_value_dollars": "1.0000",
+     "open_interest_fp": "4088.22",
+     "open_time": "2025-06-05T16:45:00Z",
+     "previous_price_dollars": "0.6400",
+     "previous_yes_ask_dollars": "0.6800",
+     "previous_yes_bid_dollars": "0.6400",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If the annual global mean surface temperature anomaly has reached or exceeded +2.0\u00b0C above pre-industrial levels (1850-1900 average) in any calendar year before Jan 1, 2050, then the market resolves to Yes.",
+     "rules_secondary": "At least two of the Source Agencies must report that we have hit the 2.0\u00b0C threshold.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 1800,
+     "status": "active",
+     "ticker": "KXWARMING-50",
+     "title": "Will the world pass 2 degrees Celsius over pre-industrial levels before 2050?",
+     "updated_time": "2026-04-09T09:18:53.966868Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "21052.00",
+     "yes_ask_dollars": "0.6800",
+     "yes_ask_size_fp": "20.00",
+     "yes_bid_dollars": "0.6400",
+     "yes_bid_size_fp": "107.84",
+     "yes_sub_title": "Before 2050"
+    }
+   ],
+   "mutually_exclusive": false,
+   "series_ticker": "KXWARMING",
+   "settlement_sources": [
+    {
+     "name": "NASA Goddard\nInstitute for Space Studies",
+     "url": "https://data.giss.nasa.gov/gistemp/graphs/graph_data/Global_Mean_Estimates_based_on_Land_and_Ocean_Data/graph.txt"
+    },
+    {
+     "name": "NCEI",
+     "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series"
+    },
+    {
+     "name": "Berkeley Earth",
+     "url": "https://berkeleyearth.org/data/"
+    },
+    {
+     "name": "UK Met Office Hadley Centre (HadCRUT)",
+     "url": "https://crudata.uea.ac.uk/cru/data/temperature/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "Before 2050",
+   "title": "Will the world pass 2 degrees Celsius over pre-industrial levels before 2050?"
+  },
+  {
+   "category": "Science and Technology",
+   "collateral_return_type": "",
+   "event_ticker": "KXMARSVRAIL-50",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-08-28T22:00:28.363985Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2050-01-01T04:59:00Z",
+     "created_time": "2025-06-27T16:39:16.626772Z",
+     "early_close_condition": "This market will close and expire early if the event occurs.",
+     "event_ticker": "KXMARSVRAIL-50",
+     "exchange_index": 0,
+     "expected_expiration_time": "2050-01-01T15:00:00Z",
+     "expiration_time": "2050-01-08T15:00:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.3400",
+     "latest_expiration_time": "2050-01-08T15:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.7000",
+     "no_bid_dollars": "0.6500",
+     "no_sub_title": "Before 2050",
+     "notional_value_dollars": "1.0000",
+     "open_interest_fp": "6291.71",
+     "open_time": "2025-06-27T20:45:00Z",
+     "previous_price_dollars": "0.3400",
+     "previous_yes_ask_dollars": "0.3500",
+     "previous_yes_bid_dollars": "0.3000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If a human lands on Mars before California starts its high speed rail service for the public before Jan 1, 2050, then the market resolves to Yes.",
+     "rules_secondary": "",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 1800,
+     "status": "active",
+     "ticker": "KXMARSVRAIL-50",
+     "title": "Will a human land on Mars before California starts high-speed rail?",
+     "updated_time": "2026-04-09T09:31:17.867809Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "16719.17",
+     "yes_ask_dollars": "0.3500",
+     "yes_ask_size_fp": "133.60",
+     "yes_bid_dollars": "0.3000",
+     "yes_bid_size_fp": "5.00",
+     "yes_sub_title": "Before 2050"
+    }
+   ],
+   "mutually_exclusive": false,
+   "series_ticker": "KXMARSVRAIL",
+   "settlement_sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/news/releases/latest/index.html"
+    },
+    {
+     "name": "ESA",
+     "url": "https://www.esa.int"
+    },
+    {
+     "name": "SpaceX",
+     "url": "https://www.spacex.com/"
+    },
+    {
+     "name": "Blue Origin",
+     "url": "https://www.blueorigin.com/"
+    },
+    {
+     "name": "the Chinese National Space Administration",
+     "url": "http://www.cnsa.gov.cn"
+    },
+    {
+     "name": "Roscosmos",
+     "url": "https://www.roscosmos.ru/"
+    },
+    {
+     "name": "the California High-Speed Rail Authority",
+     "url": "http://www.hsr.ca.gov/"
+    },
+    {
+     "name": "the Federal Railroad Administration",
+     "url": "https://www.fra.dot.gov"
+    },
+    {
+     "name": "the California Department of Transportation",
+     "url": "https://dot.ca.gov"
+    },
+    {
+     "name": "The New York Times",
+     "url": "https://www.nytimes.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://www.ap.org"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com"
+    },
+    {
+     "name": "Politico",
+     "url": "https://www.politico.com/"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    },
+    {
+     "name": "CBS",
+     "url": "https://www.cbs.com"
+    },
+    {
+     "name": "CNN",
+     "url": "https://www.cnn.com"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com"
+    },
+    {
+     "name": "MSNBC",
+     "url": "https://www.msnbc.com"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbc.com"
+    },
+    {
+     "name": "Space",
+     "url": "https://kalshi.com/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "Before 2050",
+   "title": "Will a human land on Mars before California starts high-speed rail?"
+  },
+  {
+   "category": "Climate and Weather",
+   "collateral_return_type": "",
+   "event_ticker": "KXERUPTSUPER-0",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-08-28T21:35:33.691337Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2050-01-01T04:59:00Z",
+     "created_time": "2025-07-18T11:56:20.793402Z",
+     "early_close_condition": "This market will close and expire early if the event occurs.",
+     "event_ticker": "KXERUPTSUPER-0",
+     "exchange_index": 0,
+     "expected_expiration_time": "2050-01-01T15:00:00Z",
+     "expiration_time": "2050-01-08T15:00:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.3890",
+     "latest_expiration_time": "2050-01-08T15:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.7100",
+     "no_bid_dollars": "0.6200",
+     "no_sub_title": "Before Jan 1, 2050",
+     "notional_value_dollars": "1.0000",
+     "open_interest_fp": "10855.20",
+     "open_time": "2025-07-18T14:00:00Z",
+     "previous_price_dollars": "0.2610",
+     "previous_yes_ask_dollars": "0.3790",
+     "previous_yes_bid_dollars": "0.2600",
+     "price_level_structure": "deci_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0010"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If a supervolcano erupts before Jan 1, 2050, then the market resolves to Yes.",
+     "rules_secondary": "",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 1800,
+     "status": "active",
+     "ticker": "KXERUPTSUPER-0-50JAN01",
+     "title": "When will a supervolcano next erupt?",
+     "updated_time": "2026-04-09T09:31:34.36679Z",
+     "volume_24h_fp": "43.00",
+     "volume_fp": "35350.58",
+     "yes_ask_dollars": "0.3800",
+     "yes_ask_size_fp": "1.00",
+     "yes_bid_dollars": "0.2900",
+     "yes_bid_size_fp": "1.00",
+     "yes_sub_title": "Before Jan 1, 2050"
+    }
+   ],
+   "mutually_exclusive": false,
+   "series_ticker": "KXERUPTSUPER",
+   "settlement_sources": [
+    {
+     "name": "New York Times",
+     "url": "https://www.nytimes.com/"
+    },
+    {
+     "name": "the Associated Press",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "ABC",
+     "url": "https://www.abc.net.au/"
+    },
+    {
+     "name": "CBS",
+     "url": "https://www.cbsnews.com/"
+    },
+    {
+     "name": "CNN",
+     "url": "https://www.cnn.com/"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com/"
+    },
+    {
+     "name": "MSNBC",
+     "url": "https://www.msnbc.com/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "a supervolcano",
+   "title": "Will a supervolcano erupt before 2050?"
+  }
+ ],
+ "milestones": []
+}
