@@ -1,7 +1,10 @@
 # Engine settings. All currency here is simulated credits; nothing is real money.
 
 market:
-  liquidity_b: 100.0          # LMSR liquidity parameter b; market maker max loss = b * ln(2)
+  # LMSR liquidity b; market maker max loss = b * ln(2). Keep b near one agent's starting
+  # bankroll: at b=100 a single Kelly stake pushed the price to that agent's own belief,
+  # so the final price mostly reflected trade order (mock run price stdev 0.12 vs 0.03).
+  liquidity_b: 1000.0
   initial_bankroll: 1000.0    # credits given to a new agent the first time it appears
   kelly_fraction: 0.25        # fractional Kelly multiplier applied to the full-Kelly stake
   min_stake: 1.0              # trades smaller than this many credits are skipped
