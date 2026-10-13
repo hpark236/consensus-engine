@@ -78,7 +78,11 @@ def shares_for_cost(q_yes: float, q_no: float, b: float, side: Side, budget: flo
         return 0.0
     p = price(q_yes, q_no, b, side)
     # budget = b * ln(1 + p * (exp(x/b) - 1))  =>  x = b * ln(1 + expm1(budget/b) / p)
-    return b * math.log1p(math.expm1(budget / b) / p)
+    u = budget / b
+    if u < 1.0:
+        return b * math.log1p(math.expm1(u) / p)
+    # same expression rearranged so exp(u) is never formed: ln(e^u - 1 + p) - ln p
+    return b * (u + math.log1p(-(1.0 - p) * math.exp(-u)) - math.log(p))
 
 
 def shares_to_reach_price(

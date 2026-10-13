@@ -93,6 +93,9 @@ def test_shares_for_cost_inverts_cost_to_buy():
                 assert shares > 0
                 assert lmsr.cost_to_buy(q_yes, q_no, b, side, shares) == pytest.approx(budget)
     assert lmsr.shares_for_cost(0, 0, 10, Side.YES, 0) == 0.0
+    # budget thousands of times b must not overflow
+    huge = lmsr.shares_for_cost(0, 0, 1.0, Side.YES, 5000.0)
+    assert math.isfinite(huge) and huge > 5000.0
     with pytest.raises(ValueError):
         lmsr.shares_for_cost(0, 0, 10, Side.YES, -1)
 
