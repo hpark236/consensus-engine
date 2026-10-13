@@ -1,0 +1,32 @@
+# Candidate forward-test question imported from a public market (read-only data).
+# Review the wording and criteria before running it. Delete the file to discard.
+id: polymarket-5170727
+text: Will Bitcoin reach $150,000 in October?
+resolution_criteria: 'This market will immediately resolve to "Yes" if any Binance 1 minute candle
+  for BTC/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59
+  PM ET on the last), has a final High price equal to or greater than the price specified in the title.
+  Otherwise, this market will resolve to "No."
+
+
+  The resolution source for this market is Binance, specifically the BTC/USDT High prices available
+  at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on "1m" for one-minute candles
+  selected on the top bar.
+
+
+  Please note that the outcome of this market depends solely on the price data from the Binance BTC/USDT
+  trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be
+  considered for the resolution of this market.
+
+  Resolution source: https://www.binance.com/en/trade/BTC_USDT'
+resolves_at: 2026-11-01
+context: 'Imported from polymarket market 5170727.
+
+  Source page: https://polymarket.com/event/what-price-will-bitcoin-hit-in-october-2026
+
+  Part of the event: What price will Bitcoin hit in October?.
+
+  This is one binary market within a multi-outcome event.'
+external_refs:
+- source: polymarket
+  market_id: '5170727'
+  note: 'imported: same market, same criteria'

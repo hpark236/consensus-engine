@@ -62,6 +62,23 @@ uv run consensus-engine import-markets --limit 20 # candidate questions -> quest
 - Tests run against real responses recorded once by `scripts/record_fixtures.py`, the only code
   that touches the network.
 
+## Web UI
+
+A React + Tailwind + React Bits single page in `web/` (Vite). It renders a static snapshot of the
+store, so it needs no server and never talks to the engine or any API:
+
+```bash
+uv run consensus-engine export-ui        # writes web/public/data/engine.json
+cd web && npm install && npm run dev     # http://localhost:5173
+```
+
+Sections: hero, simulation replay (price after every trade, belief paths, blind vs final
+distribution), an in-browser Monte Carlo lab of the mechanism (synthetic agents, same LMSR and
+Kelly maths ported to TypeScript), agents and leaderboard, cross-venue comparison, track record,
+question pipeline and client API. Sections without real data yet (track record, client API) say
+so in an "Unavailable" banner and show clearly watermarked sample filler. When the snapshot comes
+from mock runs, every page states that engine forecasts are mock placeholders.
+
 ## How a run works
 
 1. **Round 0 (blind).** Every agent forecasts independently, with no price and no bankroll.
