@@ -7,6 +7,7 @@ consensus-engine link-add <question_id> polymarket|kalshi <market_id>
 consensus-engine snapshot [--question ID]
 consensus-engine compare <question_id>
 consensus-engine import-markets [--source both]
+consensus-engine export-ui [--db PATH] [--out web/public/data/engine.json]
 """
 
 from __future__ import annotations
@@ -104,6 +105,11 @@ def build_parser() -> argparse.ArgumentParser:
     im.add_argument("--pages", type=int, default=2, help="listing pages to scan per venue")
     im.add_argument("--out", type=Path, default=Path("questions/candidates"))
     im.add_argument("--config-dir", type=Path, default=Path("config"))
+
+    ex = sub.add_parser("export-ui", help="write a JSON snapshot of the store for the web UI")
+    ex.add_argument("--db", type=Path, help=f"default: {DEFAULT_DB} if it has runs, else {MOCK_DB}")
+    ex.add_argument("--out", type=Path, default=Path("web/public/data/engine.json"))
+    ex.add_argument("--config-dir", type=Path, default=Path("config"))
     return parser
 
 
@@ -128,6 +134,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_run_question(args)
         if args.command == "resolve":
             return cmd_resolve(args)
+        if args.command == "export-ui":
+            return cmd_export_ui(args)
         return COMMANDS[args.command](args)
     except (CLIError, StoreError, ValueError, MarketDataError) as e:
         print(f"error: {e}", file=sys.stderr)
@@ -283,6 +291,37 @@ def _path(path: list[float], keep: int = 8) -> str:
     shown = path if len(path) <= keep else [*path[:1], *path[-(keep - 1) :]]
     text = " -> ".join(f"{p:.3f}" for p in shown)
     return text if len(path) <= keep else text.replace(" -> ", " -> ... -> ", 1)
+
+
+# --------------------------------------------------------------------------- export-ui
+
+
+def cmd_export_ui(args) -> int:
+    from consensus_engine.ui_export import build_export, write_export
+
+    config = load_config(args.config_dir)
+    db = args.db
+    if db is None:
+        db = DEFAULT_DB if DEFAULT_DB.exists() and _has_runs(DEFAULT_DB) else MOCK_DB
+    if not Path(db).exists():
+        raise CLIError(f"database not found: {db}")
+    store = md.open_store(db, config.settings)
+    data = build_export(store, config, str(db))
+    write_export(data, args.out)
+    print(
+        f"Wrote {args.out} from {db}: {len(data['questions'])} questions, {len(data['runs'])} runs,"
+        f" provenance {data['provenance']}"
+    )
+    return EXIT_OK
+
+
+def _has_runs(db: Path) -> bool:
+    from sqlmodel import select
+
+    from consensus_engine.store import RunRow, Store
+
+    with Store(db).session() as s:
+        return s.exec(select(RunRow).limit(1)).first() is not None
 
 
 # --------------------------------------------------------------------------- resolve
