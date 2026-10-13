@@ -1,0 +1,26 @@
+# Engine settings. All currency here is simulated credits; nothing is real money.
+
+market:
+  liquidity_b: 100.0          # LMSR liquidity parameter b; market maker max loss = b * ln(2)
+  initial_bankroll: 1000.0    # credits given to a new agent the first time it appears
+  kelly_fraction: 0.25        # fractional Kelly multiplier applied to the full-Kelly stake
+  min_stake: 1.0              # trades smaller than this many credits are skipped
+
+simulation:
+  rounds: 3                   # trading rounds after the blind round 0
+  price_path_len: 10          # how many recent prices agents see in trading rounds
+  temperature: 0.5
+  max_tokens: 1500            # per call; includes reasoning tokens for reasoning models
+  concurrency: 8              # max in-flight LLM calls
+
+leakage:
+  # exclude: drop agents whose model cutoff is after the question's resolves_at
+  # flag:    keep them but mark their forecasts as leakage-contaminated
+  policy: exclude
+
+budget:
+  max_usd_per_run: 2.00       # hard cap; the run aborts once estimated spend exceeds it
+
+# Agent roster. Omit (or leave empty) to use every model x every persona.
+# Each entry is {model: <models.yaml id>, persona: <personas.yaml id>}.
+roster: []

@@ -1,0 +1,50 @@
+# Models available to agents, routed through OpenRouter.
+#
+# id:                  OpenRouter model slug (see https://openrouter.ai/models)
+# knowledge_cutoff:    used by the leakage rule. Any question that resolved before this date
+#                      is contaminated for this model. OpenRouter's API does not publish
+#                      cutoffs (the field is null), so these are set to each model's OpenRouter
+#                      release date, a safe upper bound for a model without web access.
+#                      Replace with the provider-documented cutoff when known. Never use
+#                      ":online" (web search) variants: they defeat the leakage rule entirely.
+# input/output_usd_per_mtok: USD per million tokens, used for the per-run budget cap.
+#                      Pulled from https://openrouter.ai/api/v1/models on 2026-10-13.
+# reasoning_effort:    optional; sent as OpenRouter's reasoning.effort. Reasoning tokens are
+#                      billed as output and count against max_tokens.
+
+models:
+  - id: x-ai/grok-4.7
+    knowledge_cutoff: 2026-09-22
+    input_usd_per_mtok: 2.0
+    output_usd_per_mtok: 6.0
+    reasoning_effort: low
+
+  - id: deepseek/deepseek-v4.1-flash
+    knowledge_cutoff: 2026-09-10
+    input_usd_per_mtok: 0.0441
+    output_usd_per_mtok: 0.621
+    reasoning_effort: low
+
+  - id: moonshotai/kimi-k3
+    knowledge_cutoff: 2026-07-16
+    input_usd_per_mtok: 0.73
+    output_usd_per_mtok: 10.0
+    reasoning_effort: low
+
+  - id: google/gemini-3.8-flash
+    knowledge_cutoff: 2026-09-02
+    input_usd_per_mtok: 0.75
+    output_usd_per_mtok: 3.75
+    reasoning_effort: low
+
+  - id: anthropic/claude-haiku-5.5
+    knowledge_cutoff: 2026-10-08
+    input_usd_per_mtok: 0.10
+    output_usd_per_mtok: 0.50
+    reasoning_effort: low
+
+  - id: openai/gpt-6-luna
+    knowledge_cutoff: 2026-09-23
+    input_usd_per_mtok: 0.10
+    output_usd_per_mtok: 0.50
+    reasoning_effort: low
