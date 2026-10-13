@@ -71,3 +71,12 @@ def test_budget_abort_exit_code(env, capsys):
 def test_missing_question_file(env, capsys):
     _, _, base = env
     assert main(["run-question", "nope.yaml", *base]) == EXIT_USAGE
+
+
+def test_mock_runs_default_to_separate_database(tmp_path, monkeypatch, config_dir):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "q.yaml").write_text(QUESTION_YAML)
+    args = ["run-question", "q.yaml", "--rounds", "1", "--config-dir", str(config_dir)]
+    assert main(args) == EXIT_OK
+    assert (tmp_path / "data" / "mock.sqlite").exists()
+    assert not (tmp_path / "data" / "consensus.sqlite").exists()

@@ -20,6 +20,9 @@ from consensus_engine.simulation import SimulationResult, build_agent_specs, run
 from consensus_engine.store import ResolutionReport, Store, StoreError
 
 DEFAULT_DB = Path("data/consensus.sqlite")
+# Mock runs default to their own database so fake forecasts never touch real bankrolls,
+# reputations or track record.
+MOCK_DB = Path("data/mock.sqlite")
 DEFAULT_CACHE = Path("data/llm_cache.sqlite")
 
 EXIT_OK, EXIT_USAGE, EXIT_ABORTED = 0, 2, 3
@@ -40,7 +43,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("question", type=Path, help="path to the question YAML")
     run.add_argument("--provider", choices=["mock", "openrouter"], default="mock")
     run.add_argument("--config-dir", type=Path, default=Path("config"))
-    run.add_argument("--db", type=Path, default=DEFAULT_DB)
+    run.add_argument(
+        "--db", type=Path, help=f"default: {DEFAULT_DB} (openrouter) or {MOCK_DB} (mock)"
+    )
     run.add_argument("--rounds", type=int, help="override simulation.rounds")
     run.add_argument("--budget", type=float, help="override budget.max_usd_per_run (USD)")
     run.add_argument("--cache", type=Path, default=DEFAULT_CACHE, help="LLM response cache")
@@ -53,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
     res.add_argument("question_id")
     res.add_argument("outcome", choices=["yes", "no"])
     res.add_argument("--note", default="")
-    res.add_argument("--db", type=Path, default=DEFAULT_DB)
+    res.add_argument("--db", type=Path, default=DEFAULT_DB, help=f"default: {DEFAULT_DB}")
     return parser
 
 
@@ -94,6 +99,8 @@ def cmd_run_question(args) -> int:
     if not args.question.exists():
         raise CLIError(f"question file not found: {args.question}")
     question = Question.from_yaml(args.question)
+    if args.db is None:
+        args.db = MOCK_DB if args.provider == "mock" else DEFAULT_DB
     store = Store(args.db)
     store.upsert_question(question)
     if store.get_resolution(question.id) is not None:
