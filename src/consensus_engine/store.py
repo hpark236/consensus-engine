@@ -228,7 +228,7 @@ class Store:
         with self.session() as s:
             row = s.get(QuestionRow, q.id)
             if row is None:
-                s.add(QuestionRow(**q.model_dump()))
+                s.add(QuestionRow(**q.model_dump(exclude={"external_refs"})))
                 s.commit()
                 return
             same = (

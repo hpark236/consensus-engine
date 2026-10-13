@@ -27,6 +27,16 @@ class Side(StrEnum):
     NO = "NO"
 
 
+class ExternalRef(BaseModel):
+    """A confirmed link from a question to a public market on another venue (read-only data)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source: Literal["polymarket", "kalshi"]
+    market_id: str = Field(min_length=1)
+    note: str = ""
+
+
 class Question(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -36,6 +46,8 @@ class Question(BaseModel):
     resolves_at: date
     context: str = ""
     created_at: datetime = Field(default_factory=utcnow)
+    # Links listed in the YAML count as confirmed: the author chose them by hand.
+    external_refs: list[ExternalRef] = []
 
     @classmethod
     def from_yaml(cls, path: Path | str) -> Question:
