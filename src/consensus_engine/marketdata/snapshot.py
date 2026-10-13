@@ -36,6 +36,8 @@ async def snapshot_question(
         if src is None:
             return f"{source}:{market_id}: no source configured"
         try:
+            if store.get_external_market(source, market_id) is None:  # e.g. links from YAML
+                store.save_external_market(await src.get_market(market_id))
             return await src.get_quote(market_id)
         except (MarketDataError, ValueError, KeyError) as e:
             return f"{source}:{market_id}: {type(e).__name__}: {e}"

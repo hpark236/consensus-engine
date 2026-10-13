@@ -1,0 +1,21 @@
+# Macro example question. Linked to the equivalent public markets on both venues after a
+# side-by-side review of their resolution criteria (read-only data use).
+id: fed-oct-2026-hold
+text: Will the FOMC leave the federal funds target range unchanged at its October 2026 meeting?
+resolution_criteria: >-
+  Resolves YES if the Federal Reserve's FOMC statement released at the conclusion of its
+  October 2026 meeting leaves the target range for the federal funds rate unchanged. Resolves
+  NO on any cut or hike. If the scheduled meeting is cancelled and does not take place, the
+  rate is unchanged and this resolves YES (matching Kalshi's rule for the linked market).
+resolves_at: 2026-10-29
+external_refs:
+  - source: kalshi
+    market_id: KXFEDDECISION-26OCT-H0
+    note: reviewed side by side 2026-10-14; cancellation rule aligned
+  - source: polymarket
+    market_id: "2589812"
+    note: reviewed side by side 2026-10-14; same event, edge-case wording differs
+context: |
+  Scheduled FOMC meeting: late October 2026. No additional context supplied for this example.
+  Linked markets: Kalshi KXFEDDECISION-26OCT-H0 (same event, same cancellation rule) and
+  Polymarket 2589812 (same event; its edge-case wording differs slightly).
