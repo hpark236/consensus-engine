@@ -31,6 +31,37 @@ Useful flags for `run-question`: `--rounds N`, `--budget USD`, `--rerun`, `--no-
 results are still saved). Mock runs and live runs use separate databases by default so fake
 forecasts never touch the real bankrolls, reputations or track record.
 
+## Public market data (read-only)
+
+Polymarket (Gamma + CLOB) and Kalshi public endpoints only: no authentication, no API keys, no
+order placement, no wallet or account code. All prices are normalised to probabilities.
+
+```bash
+# Find candidate markets on both venues; with --question, see our resolution criteria side by
+# side with each candidate's and confirm links one by one (nothing is saved without a "y")
+uv run consensus-engine link-search "palantir earnings" --question pltr-q3-2026-eps-beat
+uv run consensus-engine link-add pltr-q3-2026-eps-beat kalshi <TICKER>   # one known market
+
+uv run consensus-engine snapshot                  # quote every linked, unresolved question
+uv run consensus-engine compare pltr-q3-2026-eps-beat
+uv run consensus-engine import-markets --limit 20 # candidate questions -> questions/candidates/
+```
+
+- Every `run-question` on a linked question stores a quote per linked market at run start and
+  run end, tagged with the run id.
+- Agents never see external prices unless `simulation.market_informed: true` (or
+  `--market-informed`). Those runs are stored with mode `market_informed` and scored separately.
+- `compare` flags divergence from a thin market (possible edge) separately from a deep market
+  (engine likely wrong). Thresholds live under `marketdata:` in `config/settings.yaml`.
+- `resolve` scores each linked market with the same Brier/log loss, using the quote closest to
+  the run's forecast time; quotes more than `max_quote_staleness_hours` away are not scored.
+- Binary markets only. Markets with more than two outcomes and Kalshi multivariate combos are
+  skipped and logged; binary members of multi-outcome events are kept and tagged.
+- Build price history on a schedule, e.g. hourly cron:
+  `0 * * * * cd ~/consensus-engine && uv run consensus-engine snapshot >> data/snapshot.log 2>&1`
+- Tests run against real responses recorded once by `scripts/record_fixtures.py`, the only code
+  that touches the network.
+
 ## How a run works
 
 1. **Round 0 (blind).** Every agent forecasts independently, with no price and no bankroll.
@@ -73,8 +104,9 @@ src/consensus_engine/
   llm/            provider interface, prompts, MockProvider, OpenRouterProvider, response cache
   simulation.py   one-question runner
   store.py        SQLite persistence (SQLModel), resolution and settlement
-  benchmark.py    public-market benchmark interface (stub)
-  cli.py          run-question, resolve
+  marketdata/     read-only Polymarket + Kalshi clients, linking, snapshots, compare, importer
+  benchmark.py    original phase 1 benchmark interface stub (superseded by marketdata/)
+  cli.py          run-question, resolve (+ cli_marketdata.py for the market data commands)
 ```
 
 ## Cost and safety controls

@@ -33,8 +33,7 @@ call mentions), KXPLTR (customer counts); Polymarket weekly PLTR price ladders. 
 the same criteria, so link-search should show them and the user should decline.
 
 ## Build status
-Done: fixtures recorded (scripts/record_fixtures.py). Remaining, in order: marketdata/base.py +
-http.py, kalshi.py, polymarket.py, store tables (external_refs/markets/quotes, runs.mode,
-external_scores), linking + link-search/link-add CLI, snapshot, market-informed mode, compare,
-resolve-time external scoring, import-markets. Then the React Bits frontend (web/, Vite +
-Tailwind, reads JSON from an `export-ui` CLI command; unavailable sections labelled as sample data).
+Phase 2 complete (2026-10-14): marketdata/{models,http,base,kalshi,polymarket,linking,snapshot,
+compare,importer}.py, store tables, CLI commands, market-informed mode, external scoring.
+Kalshi settled markets live under /historical/markets (get_market falls back on 404).
+Next: the React Bits frontend in web/, fed by an `export-ui` command.
