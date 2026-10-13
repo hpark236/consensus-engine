@@ -46,6 +46,10 @@ class Provider(ABC):
         pass
 
 
+class ProviderError(RuntimeError):
+    """A provider call failed after its own retries. Costs one agent one round, not the run."""
+
+
 class JudgmentParseError(ValueError):
     pass
 

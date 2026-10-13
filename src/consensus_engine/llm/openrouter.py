@@ -10,14 +10,14 @@ from collections.abc import Awaitable, Callable
 import httpx
 
 from consensus_engine.config import ModelConfig
-from consensus_engine.llm.base import Completion, Message, Provider
+from consensus_engine.llm.base import Completion, Message, Provider, ProviderError
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 RETRYABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
 API_KEY_ENV = "OPENROUTER_API_KEY"
 
 
-class OpenRouterError(RuntimeError):
+class OpenRouterError(ProviderError):
     pass
 
 

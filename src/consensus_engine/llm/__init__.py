@@ -6,6 +6,7 @@ from consensus_engine.llm.base import (
     Completion,
     JudgmentParseError,
     Provider,
+    ProviderError,
     parse_judgment,
     request_judgment,
 )
@@ -18,6 +19,7 @@ __all__ = [
     "JudgmentParseError",
     "MockProvider",
     "Provider",
+    "ProviderError",
     "parse_judgment",
     "request_judgment",
 ]
