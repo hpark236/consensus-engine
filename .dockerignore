@@ -1,0 +1,11 @@
+.env
+.venv
+data
+web/node_modules
+web/dist
+web/dist-demo
+web/.vercel
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.git
