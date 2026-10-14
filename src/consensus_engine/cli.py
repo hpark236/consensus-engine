@@ -16,7 +16,6 @@ import argparse
 import asyncio
 import sys
 import textwrap
-import uuid
 from pathlib import Path
 
 from consensus_engine import cli_marketdata as md
@@ -24,9 +23,9 @@ from consensus_engine.config import load_config, load_dotenv
 from consensus_engine.llm import MockProvider, Provider
 from consensus_engine.llm.cache import CachedProvider, ResponseCache
 from consensus_engine.marketdata.http import MarketDataError
-from consensus_engine.marketdata.snapshot import as_external_prices
 from consensus_engine.models import Question, Resolution
-from consensus_engine.simulation import SimulationResult, build_agent_specs, run_simulation
+from consensus_engine.runner import RunOutcome, RunOverrides, execute_run, prepare_run
+from consensus_engine.simulation import SimulationResult
 from consensus_engine.store import ResolutionReport, StoreError
 
 DEFAULT_DB = Path("data/consensus.sqlite")
@@ -159,71 +158,33 @@ def make_provider(args, concurrency: int) -> Provider:
 
 def cmd_run_question(args) -> int:
     config = load_config(args.config_dir)
-    settings = config.settings
-    if args.rounds is not None:
-        settings.simulation.rounds = args.rounds
-    if args.budget is not None:
-        settings.budget.max_usd_per_run = args.budget
-    if args.market_informed:
-        settings.simulation.market_informed = True
-
     if not args.question.exists():
         raise CLIError(f"question file not found: {args.question}")
     question = Question.from_yaml(args.question)
     if args.db is None:
         args.db = MOCK_DB if args.provider == "mock" else DEFAULT_DB
-    store = md.open_store(args.db, settings)
-    store.upsert_question(question)
-    if store.get_resolution(question.id) is not None:
-        raise CLIError(f"question {question.id!r} is already resolved; nothing to forecast")
-    if store.runs_for_question(question.id) and not args.rerun:
-        raise CLIError(
-            f"question {question.id!r} already has a run. Each run is its own market and its "
-            "positions settle into the same bankrolls, so reruns are opt-in: pass --rerun"
-        )
-
-    refs = store.external_refs(question.id)
-    informed = settings.simulation.market_informed
-    if informed and not refs:
-        raise CLIError("market-informed mode needs at least one linked market (see link-search)")
-    snapshotting = bool(refs) and (settings.marketdata.snapshot_on_run or informed)
-
-    agents = store.ensure_agents(config)
-    specs = build_agent_specs(config, agents)
+    store = md.open_store(args.db, config.settings)
+    overrides = RunOverrides(
+        rounds=args.rounds,
+        budget_usd=args.budget,
+        market_informed=True if args.market_informed else None,
+    )
+    prepared = prepare_run(store, config, question, overrides, rerun=args.rerun)
+    settings = prepared.settings
     provider = make_provider(args, settings.simulation.concurrency)
-    sources = md.SOURCE_FACTORY(settings, md.VENUES) if snapshotting else {}
-    run_id = uuid.uuid4().hex
-    snaps = []
+    sources = md.SOURCE_FACTORY(settings, md.VENUES) if prepared.snapshotting else {}
 
-    async def go() -> SimulationResult:
+    async def go() -> RunOutcome:
         try:
-            external = None
-            if snapshotting:
-                start = await md.snapshot_question(
-                    store, sources, question.id, run_id=run_id, phase="run_start"
-                )
-                snaps.append(("run start", start))
-                if informed:
-                    external = as_external_prices(start.quotes)
-                    if not external:
-                        raise CLIError("market-informed mode: no linked market returned a price")
-            result = await run_simulation(
-                question, specs, provider, settings, run_id=run_id, external_prices=external
-            )
-            if snapshotting:
-                end = await md.snapshot_question(
-                    store, sources, question.id, run_id=run_id, phase="run_end"
-                )
-                snaps.append(("run end", end))
-            return result
+            return await execute_run(store, prepared, provider, sources)
         finally:
             await provider.aclose()
             await md.close_all(sources)
 
-    result = asyncio.run(go())
-    store.save_run(result, provider.name, settings.model_dump_json())
+    outcome = asyncio.run(go())
+    result = outcome.result
     print(format_run(result, provider.name, args.db))
-    for label, snap in snaps:
+    for label, snap in outcome.snapshots:
         print(f"\nExternal quotes at {label}:")
         print(md.format_snapshot(snap))
     return EXIT_OK if result.status == "completed" else EXIT_ABORTED
