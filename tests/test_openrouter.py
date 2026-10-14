@@ -69,7 +69,7 @@ def test_success_sends_expected_request():
     assert seen["auth"] == "Bearer sk-test"
     assert seen["body"]["model"] == "vendor/model-x"
     assert seen["body"]["max_tokens"] == 500
-    assert seen["body"]["reasoning"] == {"effort": "low", "exclude": True}
+    assert seen["body"]["reasoning"] == {"effort": "low", "exclude": False}
 
 
 def test_retries_on_429_and_honours_retry_after():
@@ -180,3 +180,39 @@ def test_cache_hits_skip_inner_provider(tmp_path):
     # persists across instances
     reopened = CachedProvider(MockProvider(), ResponseCache(cache_path))
     assert asyncio.run(go(reopened, MSGS)).cached
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ({"content": REPLY, "reasoning": "  weighing base rates  "}, "weighing base rates"),
+        (
+            {
+                "content": REPLY,
+                "reasoning_details": [
+                    {"type": "reasoning.summary", "summary": "summary one"},
+                    {"type": "reasoning.encrypted", "data": "opaque"},
+                    {"type": "reasoning.text", "text": "step two"},
+                ],
+            },
+            "summary one\n\nstep two",
+        ),
+        ({"content": REPLY, "reasoning_details": [{"type": "reasoning.encrypted"}]}, None),
+        ({"content": REPLY}, None),
+    ],
+)
+def test_reasoning_is_captured_when_returned(message, expected):
+    def handler(request):
+        return httpx.Response(200, json={"choices": [{"message": message}]})
+
+    provider, _ = make_provider(handler)
+    assert run(provider).reasoning == expected
+
+
+def test_cache_keeps_reasoning(tmp_path):
+    from consensus_engine.llm.base import Completion
+
+    cache = ResponseCache(tmp_path / "c.sqlite")
+    cache.put("m", "k", Completion("t", 1, 2, reasoning="why"))
+    hit = cache.get("m", "k")
+    assert hit.cached and hit.reasoning == "why"

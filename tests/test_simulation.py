@@ -204,3 +204,97 @@ def test_default_mode_is_independent_and_shows_no_external_prices():
     res = simulate(make_config(rounds=1), mock)
     assert res.mode == "independent"
     assert not any("Public prediction market" in m[-1]["content"] for _, m in mock.calls)
+
+
+def run_with_events(cfg, should_stop=None, provider=None):
+    events = []
+    specs = build_agent_specs(cfg, make_agents(cfg))
+    clock = lambda: datetime(2026, 10, 13, 12, tzinfo=UTC)  # noqa: E731
+    res = asyncio.run(
+        run_simulation(
+            QUESTION,
+            specs,
+            provider or MockProvider(),
+            cfg.settings,
+            run_id="r1",
+            clock=clock,
+            on_event=events.append,
+            should_stop=should_stop,
+        )
+    )
+    return res, events
+
+
+def test_events_mirror_the_result():
+    import json
+
+    cfg = make_config(rounds=2)
+    res, events = run_with_events(cfg)
+    kinds = [e["type"] for e in events]
+    assert kinds[0] == "run_started" and kinds[-1] == "run_finished"
+    assert kinds.count("round_started") == kinds.count("round_finished") == 3
+    assert sum(k == "forecast" for k in kinds) == len(res.forecasts)
+    assert sum(k == "trade" for k in kinds) == len(res.trades)
+    n_trading = sum(f.round > 0 for f in res.forecasts)
+    assert sum(k in ("trade", "hold") for k in kinds) == n_trading
+    json.dumps(events)  # every event is JSON-safe
+    end = events[-1]
+    assert end["status"] == "completed"
+    assert end["final_price"] == pytest.approx(res.final_price)
+    assert end["blind_average"] == pytest.approx(res.blind_average)
+    assert end["reputation_weighted_average"] == pytest.approx(res.reputation_weighted_average)
+    # trade events carry the Kelly inputs, and they re-derive the recorded trade
+    t = next(e for e in events if e["type"] == "trade")
+    assert t["bankroll_before"] - t["cost"] == pytest.approx(t["bankroll_after"])
+    assert t["stake"] == pytest.approx(
+        min(t["kelly_fraction"] * t["full_kelly"] * t["bankroll_before"], t["bankroll_before"])
+    )
+    first = res.trades[0]
+    assert first.belief is not None and first.full_kelly is not None
+    assert first.bankroll_before == pytest.approx(1000.0)
+
+
+def test_should_stop_aborts_and_keeps_partial_result():
+    cfg = make_config(rounds=3)
+    stop = {"flag": False}
+
+    def sink(e):
+        events.append(e)
+        if e["type"] == "round_finished" and e["round"] == 1:
+            stop["flag"] = True
+
+    events = []
+    specs = build_agent_specs(cfg, make_agents(cfg))
+    res = asyncio.run(
+        run_simulation(
+            QUESTION,
+            specs,
+            MockProvider(),
+            cfg.settings,
+            run_id="r2",
+            on_event=sink,
+            should_stop=lambda: stop["flag"],
+        )
+    )
+    assert res.status == "aborted_user" and res.error == "stopped by user"
+    assert max(f.round for f in res.forecasts) == 1
+    assert events[-1]["type"] == "run_finished"
+    assert events[-1]["status"] == "aborted_user"
+
+
+def test_forecasts_carry_reasoning_and_cost():
+    from consensus_engine.llm.base import Completion
+
+    class Reasoner(MockProvider):
+        async def complete(self, model, messages, *, max_tokens, temperature):
+            c = await super().complete(
+                model, messages, max_tokens=max_tokens, temperature=temperature
+            )
+            return Completion(c.text, c.input_tokens, c.output_tokens, reasoning="thinking")
+
+    cfg = make_config(rounds=1)
+    res, events = run_with_events(cfg, provider=Reasoner())
+    assert all(f.reasoning == "thinking" for f in res.forecasts)
+    assert all(f.cost_usd > 0 for f in res.forecasts)
+    fc = next(e for e in events if e["type"] == "forecast")
+    assert fc["reasoning"] == "thinking" and fc["cost_usd"] > 0

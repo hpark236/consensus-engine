@@ -74,7 +74,9 @@ class OpenRouterProvider(Provider):
             "temperature": temperature,
         }
         if model.reasoning_effort:
-            payload["reasoning"] = {"effort": model.reasoning_effort, "exclude": True}
+            # Keep the reasoning in the reply so the UI can show each agent's thought process.
+            # It is billed as output tokens either way.
+            payload["reasoning"] = {"effort": model.reasoning_effort, "exclude": False}
         async with self._semaphore:
             data = await self._post(payload)
         return _to_completion(data, messages)
@@ -129,8 +131,9 @@ def _retry_after(resp: httpx.Response) -> float | None:
 
 def _to_completion(data: dict, messages: list[Message]) -> Completion:
     try:
-        content = data["choices"][0]["message"].get("content")
-    except (KeyError, IndexError, TypeError) as e:
+        message = data["choices"][0]["message"]
+        content = message.get("content")
+    except (KeyError, IndexError, TypeError, AttributeError) as e:
         raise OpenRouterError(f"unexpected response shape: {str(data)[:300]}") from e
     if isinstance(content, list):  # some providers return content parts
         content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
@@ -142,4 +145,29 @@ def _to_completion(data: dict, messages: list[Message]) -> Completion:
         input_tokens = sum(len(m["content"]) for m in messages) // 4
     if output_tokens is None:
         output_tokens = len(text) // 4
-    return Completion(text=text, input_tokens=int(input_tokens), output_tokens=int(output_tokens))
+    return Completion(
+        text=text,
+        input_tokens=int(input_tokens),
+        output_tokens=int(output_tokens),
+        reasoning=_reasoning(message),
+    )
+
+
+def _reasoning(message: dict) -> str | None:
+    """Readable reasoning from a reply: plain `reasoning`, else text/summary details.
+
+    Encrypted reasoning details carry nothing readable and are ignored.
+    """
+    plain = message.get("reasoning")
+    if isinstance(plain, str) and plain.strip():
+        return plain.strip()
+    parts = []
+    for d in message.get("reasoning_details") or []:
+        if not isinstance(d, dict):
+            continue
+        text = d.get("text") if d.get("type") == "reasoning.text" else None
+        if d.get("type") == "reasoning.summary":
+            text = d.get("summary")
+        if isinstance(text, str) and text.strip():
+            parts.append(text.strip())
+    return "\n\n".join(parts) or None

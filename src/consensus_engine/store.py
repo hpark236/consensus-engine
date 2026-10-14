@@ -98,6 +98,8 @@ class ForecastRow(SQLModel, table=True):
     rationale: str
     market_price_seen: float | None = None
     leakage_flag: bool = False
+    reasoning: str | None = None
+    cost_usd: float = 0.0
     created_at: datetime
 
 
@@ -113,6 +115,11 @@ class TradeRow(SQLModel, table=True):
     cost: float
     price_before: float
     price_after: float
+    belief: float | None = None
+    bankroll_before: float | None = None
+    full_kelly: float | None = None
+    stake: float | None = None
+    capped_at_belief: bool | None = None
     created_at: datetime
 
 
@@ -238,6 +245,13 @@ _APPEND_ONLY = ("forecasts", "trades", "external_quotes")
 _ADDED_COLUMNS = (
     ("runs", "mode", "TEXT NOT NULL DEFAULT 'independent'"),
     ("run_scores", "mode", "TEXT NOT NULL DEFAULT 'independent'"),
+    ("forecasts", "reasoning", "TEXT"),
+    ("forecasts", "cost_usd", "FLOAT NOT NULL DEFAULT 0"),
+    ("trades", "belief", "FLOAT"),
+    ("trades", "bankroll_before", "FLOAT"),
+    ("trades", "full_kelly", "FLOAT"),
+    ("trades", "stake", "FLOAT"),
+    ("trades", "capped_at_belief", "BOOLEAN"),
 )
 
 

@@ -105,6 +105,8 @@ class Forecast(BaseModel):
     rationale: str
     market_price_seen: float | None = None  # None in the blind round 0
     leakage_flag: bool = False
+    reasoning: str | None = None  # the model's own reasoning text, when it returns one
+    cost_usd: float = 0.0  # estimated spend for this judgment (0 when served from cache)
     created_at: datetime = Field(default_factory=utcnow)
 
 
@@ -118,6 +120,12 @@ class Trade(BaseModel):
     cost: float = Field(gt=0)  # credits paid to the market maker
     price_before: float = Field(gt=0, lt=1)  # YES price before the trade
     price_after: float = Field(gt=0, lt=1)  # YES price after the trade
+    # Inputs to the Kelly sizing, so every trade can be re-derived from the record.
+    belief: float | None = None  # the agent's p this round
+    bankroll_before: float | None = None
+    full_kelly: float | None = None
+    stake: float | None = None  # credits Kelly asked to commit before the belief cap
+    capped_at_belief: bool | None = None
     created_at: datetime = Field(default_factory=utcnow)
 
 

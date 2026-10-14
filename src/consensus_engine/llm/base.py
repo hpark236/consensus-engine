@@ -27,6 +27,9 @@ class Completion:
     input_tokens: int
     output_tokens: int
     cached: bool = False
+    # Reasoning text the model chose to return (OpenRouter `reasoning`), if any. Not every
+    # model exposes it; some return only a summary and some return nothing.
+    reasoning: str | None = None
 
 
 class Provider(ABC):
@@ -123,7 +126,20 @@ def parse_judgment(text: str) -> LLMJudgment:
         raise JudgmentParseError(f"JSON failed validation ({problems})") from e
 
 
-async def request_judgment(
+@dataclass(frozen=True)
+class Judged:
+    """A parsed judgment plus what it took to get it (for the audit trail and the UI)."""
+
+    judgment: LLMJudgment
+    reasoning: str | None
+    cost_usd: float
+    input_tokens: int
+    output_tokens: int
+    cached: bool
+    attempts: int
+
+
+async def request_judgment_detailed(
     provider: Provider,
     model: ModelConfig,
     messages: list[Message],
@@ -131,16 +147,16 @@ async def request_judgment(
     *,
     max_tokens: int,
     temperature: float,
-) -> LLMJudgment:
+) -> Judged:
     """Ask for a judgment; on malformed output retry exactly once with the parse error shown.
 
     Raises JudgmentParseError if the retry is also unusable, BudgetExceeded if the cap is hit.
     """
     budget.check()
     first = await provider.complete(model, messages, max_tokens=max_tokens, temperature=temperature)
-    budget.charge(model, first)
+    cost = budget.charge(model, first)
     try:
-        return parse_judgment(first.text)
+        return _judged(parse_judgment(first.text), [first], cost)
     except JudgmentParseError as error:
         retry_messages = [
             *messages,
@@ -151,5 +167,33 @@ async def request_judgment(
     second = await provider.complete(
         model, retry_messages, max_tokens=max_tokens, temperature=temperature
     )
-    budget.charge(model, second)
-    return parse_judgment(second.text)
+    cost += budget.charge(model, second)
+    return _judged(parse_judgment(second.text), [first, second], cost)
+
+
+def _judged(judgment: LLMJudgment, calls: list[Completion], cost: float) -> Judged:
+    reasoning = "\n\n".join(c.reasoning for c in calls if c.reasoning) or None
+    return Judged(
+        judgment=judgment,
+        reasoning=reasoning,
+        cost_usd=cost,
+        input_tokens=sum(c.input_tokens for c in calls),
+        output_tokens=sum(c.output_tokens for c in calls),
+        cached=all(c.cached for c in calls),
+        attempts=len(calls),
+    )
+
+
+async def request_judgment(
+    provider: Provider,
+    model: ModelConfig,
+    messages: list[Message],
+    budget: BudgetTracker,
+    *,
+    max_tokens: int,
+    temperature: float,
+) -> LLMJudgment:
+    judged = await request_judgment_detailed(
+        provider, model, messages, budget, max_tokens=max_tokens, temperature=temperature
+    )
+    return judged.judgment

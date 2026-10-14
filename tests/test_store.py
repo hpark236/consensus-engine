@@ -166,3 +166,14 @@ def test_calibration_queries(store):
     assert n == 1 and sum(b.count for b in buckets) == 1
     n_agent, _ = store.agent_calibration("m0::stat")
     assert n_agent == 1
+
+
+def test_audit_fields_persist(store):
+    cfg = make_config()
+    res = run_and_save(store, cfg)
+    t = store.trades_for_run("run-1")[0]
+    assert t.belief == pytest.approx(res.trades[0].belief)
+    assert t.bankroll_before == pytest.approx(res.trades[0].bankroll_before)
+    assert t.full_kelly is not None and t.stake is not None and t.capped_at_belief is not None
+    f = store.forecasts_for_run("run-1")[0]
+    assert f.cost_usd > 0 and f.reasoning is None

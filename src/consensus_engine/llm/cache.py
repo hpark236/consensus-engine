@@ -34,21 +34,28 @@ class ResponseCache:
             " input_tokens INTEGER NOT NULL, output_tokens INTEGER NOT NULL,"
             " created_at TEXT NOT NULL, PRIMARY KEY (model, prompt_hash))"
         )
+        cols = {r[1] for r in self._db.execute("PRAGMA table_info(llm_cache)")}
+        if "reasoning" not in cols:
+            self._db.execute("ALTER TABLE llm_cache ADD COLUMN reasoning TEXT")
         self._db.commit()
 
     def get(self, model: str, key: str) -> Completion | None:
         row = self._db.execute(
-            "SELECT text, input_tokens, output_tokens FROM llm_cache"
+            "SELECT text, input_tokens, output_tokens, reasoning FROM llm_cache"
             " WHERE model = ? AND prompt_hash = ?",
             (model, key),
         ).fetchone()
         if row is None:
             return None
-        return Completion(text=row[0], input_tokens=row[1], output_tokens=row[2], cached=True)
+        return Completion(
+            text=row[0], input_tokens=row[1], output_tokens=row[2], cached=True, reasoning=row[3]
+        )
 
     def put(self, model: str, key: str, completion: Completion) -> None:
         self._db.execute(
-            "INSERT OR REPLACE INTO llm_cache VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO llm_cache"
+            " (model, prompt_hash, text, input_tokens, output_tokens, created_at, reasoning)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 model,
                 key,
@@ -56,6 +63,7 @@ class ResponseCache:
                 completion.input_tokens,
                 completion.output_tokens,
                 datetime.now(UTC).isoformat(),
+                completion.reasoning,
             ),
         )
         self._db.commit()
