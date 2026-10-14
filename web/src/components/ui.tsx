@@ -79,3 +79,50 @@ export function Tag({ children, tone = "muted" }: { children: ReactNode; tone?: 
   };
   return <span className={`inline-flex items-center rounded-md border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${tones[tone]}`}>{children}</span>;
 }
+
+export function PageHeader({ kicker, title, intro, right }: { kicker: string; title: ReactNode; intro?: ReactNode; right?: ReactNode }) {
+  return (
+    <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-3xl">
+        <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.22em] text-engine">
+          <ShinyText text={kicker} color="#3987e5" shineColor="#cfe3ff" speed={3} />
+        </div>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
+        {intro && <div className="mt-3 text-sm leading-relaxed text-ink-2 sm:text-[15px]">{intro}</div>}
+      </div>
+      {right}
+    </div>
+  );
+}
+
+export function Page({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return <div className={`mx-auto w-full px-4 py-10 sm:px-6 ${wide ? "max-w-[1600px]" : "max-w-7xl"}`}>{children}</div>;
+}
+
+/** Engine-site flag for something that has no real data yet. No filler is shown with it. */
+export function Empty({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rounded-xl border border-dashed border-warn/40 bg-warn/[0.04] px-4 py-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
+        <span className="shrink-0 self-start rounded-md border border-warn/50 px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-warn">Empty</span>
+        <div className="text-sm leading-relaxed text-ink-2">
+          <span className="font-semibold text-ink">{title}.</span> {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Engine-site flag for a feature that is not built yet. */
+export function NotBuilt({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rounded-xl border border-dashed border-line bg-surface/60 px-4 py-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
+        <span className="shrink-0 self-start rounded-md border border-line px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">Not built yet</span>
+        <div className="text-sm leading-relaxed text-ink-2">
+          <span className="font-semibold text-ink">{title}.</span> {children}
+        </div>
+      </div>
+    </div>
+  );
+}

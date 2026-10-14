@@ -50,11 +50,12 @@ export function MonteCarloLab() {
   return (
     <Section
       id="montecarlo"
-      kicker="02 / Monte Carlo lab"
-      title="Stress-test the mechanism, thousands of markets at a time"
+      kicker="Mechanism lab"
+      title="Stress-test the market rules, thousands of markets at a time"
       intro={
         <>
-          Synthetic agents, no LLM: each trial draws {params.agents} noisy forecasters around a true probability, runs a blind round and {params.rounds} trading round{params.rounds > 1 ? "s" : ""}, and
+          This is a tuning tool, not the product. Real runs take weeks to score because the answer is unknown until the question resolves; here the answer is known in advance, so you can check whether
+          the market rules beat a simple average before spending on model calls. Synthetic agents, no LLM: each trial draws {params.agents} noisy forecasters around a true probability, runs a blind round and {params.rounds} trading round{params.rounds > 1 ? "s" : ""}, and
           records the price after every turn. It uses the same LMSR and fractional-Kelly code as the engine (a TypeScript port), so you can see how liquidity, herding and sizing change what the market
           converges to.
         </>

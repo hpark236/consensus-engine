@@ -1,4 +1,4 @@
-// Mirrors consensus_engine/ui_export.py (schema_version 1).
+// Mirrors consensus_engine/ui_export.py (schema_version 2) and the server's run events.
 
 export type Provenance = "live" | "mock" | "empty";
 export type Mode = "independent" | "market_informed";
@@ -21,6 +21,9 @@ export interface Forecast {
   rationale: string;
   market_price_seen: number | null;
   leakage_flag: boolean;
+  reasoning: string | null;
+  cost_usd: number;
+  created_at: string | null;
 }
 
 export interface Trade {
@@ -31,6 +34,21 @@ export interface Trade {
   cost: number;
   price_before: number;
   price_after: number;
+  belief: number | null;
+  bankroll_before: number | null;
+  full_kelly: number | null;
+  stake: number | null;
+  capped_at_belief: boolean | null;
+  created_at: string | null;
+}
+
+export interface Position {
+  agent_id: string;
+  yes_shares: number;
+  no_shares: number;
+  cost_paid: number;
+  settled: boolean;
+  payout: number | null;
 }
 
 export interface Run {
@@ -50,7 +68,13 @@ export interface Run {
   excluded_agents: string[];
   cost_usd: number;
   llm_calls: number;
+  cached_calls: number;
+  rounds: number | null;
+  kelly_fraction: number | null;
+  budget_usd: number | null;
+  failures: { agent_id: string; round: number; error: string }[];
   price_path: number[];
+  positions: Position[];
   forecasts: Forecast[];
   trades: Trade[];
 }
@@ -153,4 +177,149 @@ export interface EngineExport {
     external_scores: { question_id: string; source: Venue; p: number; outcome: boolean; brier: number; log_loss: number }[];
     calibration: Record<string, Bucket[]>;
   };
+  /** Present when the data comes from a running engine server (or the demo). */
+  engine?: EngineInfo;
 }
+
+export interface EngineInfo {
+  provider: string;
+  provider_problem: string | null;
+  active_run: string | null;
+  spent_last_24h_usd: number;
+  daily_budget_usd: number;
+  roster: string[];
+}
+
+export interface Health {
+  ok: boolean;
+  version: string;
+  auth_required: boolean;
+  provider: string;
+  provider_problem: string | null;
+  active_run: string | null;
+  daily_budget_usd: number;
+}
+
+export interface RunRequest {
+  question_id: string;
+  rounds?: number;
+  budget_usd?: number;
+  liquidity_b?: number;
+  kelly_fraction?: number;
+  market_informed?: boolean;
+  agent_ids?: string[];
+  rerun?: boolean;
+}
+
+export interface NewQuestion {
+  id?: string;
+  text: string;
+  resolution_criteria: string;
+  resolves_at: string;
+  context?: string;
+}
+
+// ------------------------------------------------------------------ live run events
+
+interface EventBase {
+  seq?: number;
+  run_id: string;
+  t: string;
+}
+
+export interface Participant {
+  agent_id: string;
+  model: string;
+  persona: string;
+  bankroll: number;
+  reputation: number;
+  leakage_flag: boolean;
+}
+
+export type RunStartedEvent = EventBase & {
+  type: "run_started";
+  question_id: string;
+  question_text: string;
+  mode: Mode;
+  rounds: number;
+  b: number;
+  kelly_fraction: number;
+  budget_usd: number;
+  price: number;
+  participants: Participant[];
+  excluded: string[];
+  external: { source: Venue; probability: number }[];
+};
+
+export type ForecastEvent = EventBase & {
+  type: "forecast";
+  agent_id: string;
+  model: string;
+  persona: string;
+  round: number;
+  p: number;
+  previous_p: number | null;
+  confidence: "low" | "medium" | "high";
+  rationale: string;
+  reasoning: string | null;
+  market_price_seen: number | null;
+  cost_usd: number;
+  cached: boolean;
+  attempts: number;
+  input_tokens: number;
+  output_tokens: number;
+  spent_usd: number;
+};
+
+export type TradeEvent = EventBase & {
+  type: "trade";
+  agent_id: string;
+  round: number;
+  side: "YES" | "NO";
+  shares: number;
+  cost: number;
+  price_before: number;
+  price_after: number;
+  belief: number | null;
+  bankroll_before: number | null;
+  bankroll_after: number | null;
+  full_kelly: number | null;
+  stake: number | null;
+  capped_at_belief: boolean | null;
+  kelly_fraction: number | null;
+};
+
+export type HoldEvent = EventBase & { type: "hold"; agent_id: string; round: number; belief: number; price: number; bankroll: number; reason: string };
+
+export type RunFinishedEvent = EventBase & {
+  type: "run_finished";
+  status: "completed" | "aborted_budget" | "aborted_user";
+  error: string | null;
+  final_price: number;
+  blind_average: number | null;
+  reputation_weighted_average: number | null;
+  spent_usd: number;
+  llm_calls: number;
+  cached_calls: number;
+  n_trades: number;
+  n_failures: number;
+};
+
+export type SnapshotEvent = EventBase & {
+  type: "snapshot";
+  phase: "run_start" | "run_end";
+  quotes: { source: Venue; market_id: string; probability: number | null; liquidity_usd: number | null; open_interest: number | null; t: string }[];
+  errors: string[];
+};
+
+export type EngineEvent =
+  | RunStartedEvent
+  | ForecastEvent
+  | TradeEvent
+  | HoldEvent
+  | RunFinishedEvent
+  | SnapshotEvent
+  | (EventBase & { type: "round_started"; round: number; price: number | null })
+  | (EventBase & { type: "round_finished"; round: number; price: number | null; spent_usd: number; n_trades: number })
+  | (EventBase & { type: "agent_failed"; agent_id: string; round: number; error: string })
+  | (EventBase & { type: "run_error"; error: string });

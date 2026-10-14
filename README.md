@@ -62,22 +62,41 @@ uv run consensus-engine import-markets --limit 20 # candidate questions -> quest
 - Tests run against real responses recorded once by `scripts/record_fixtures.py`, the only code
   that touches the network.
 
-## Web UI
+## Web UI and engine server
 
-A React + Tailwind + React Bits single page in `web/` (Vite). It renders a static snapshot of the
-store, so it needs no server and never talks to the engine or any API:
+Two sites are built from one codebase in `web/` (Vite + React + Tailwind + React Bits):
+
+- **Engine site** (the real one): talks to the engine server, shows only stored and live data,
+  and flags anything empty or not built. The bundle is checked for demo content on every build.
+- **Demo site** (Wizard of Oz): the same UI driven by a scripted engine in `web/src/demo/`.
+  No model is called; agents, reasoning, runs and outcomes are scripted.
+
+Pages: simulation terminal (launch a run, watch every forecast, trade and the consensus live,
+open any agent's round-by-round reasoning and Kelly sizing), runs and replays, agents, questions
+(register and resolve), markets (cross-venue), track record, mechanism lab, how it works, API.
 
 ```bash
-uv run consensus-engine export-ui        # writes web/public/data/engine.json
-cd web && npm install && npm run dev     # http://localhost:5173
+# Engine server: live data only (data/consensus.sqlite), OpenRouter only, no mock provider.
+uv run consensus-engine serve                 # http://127.0.0.1:8000, serves web/dist if built
+
+cd web && npm install
+npm run build && cd ..                        # engine site, served by the server above
+cd web && npm run dev                         # or dev mode: /api is proxied to :8000
+npm run dev:demo                              # demo site in dev mode
+npm run build:demo                            # demo site static build in dist-demo/
 ```
 
-Sections: hero, simulation replay (price after every trade, belief paths, blind vs final
-distribution), an in-browser Monte Carlo lab of the mechanism (synthetic agents, same LMSR and
-Kelly maths ported to TypeScript), agents and leaderboard, cross-venue comparison, track record,
-question pipeline and client API. Sections without real data yet (track record, client API) say
-so in an "Unavailable" banner and show clearly watermarked sample filler. When the snapshot comes
-from mock runs, every page states that engine forecasts are mock placeholders.
+The server refuses a database that contains mock-provider runs. Hosting it publicly requires
+`ENGINE_PASSWORD` (every endpoint except `/api/health` then needs it). Other settings:
+`ENGINE_DAILY_BUDGET_USD` (rolling 24h spend cap, default 10), `ENGINE_SNAPSHOT_HOURS`
+(scheduled venue snapshots, default off), `ENGINE_CORS_ORIGINS` (extra UI origins).
+
+**Hosted (Railway):** the `Dockerfile` builds the engine site and runs the server on one origin.
+Attach a volume at `/data` and set `OPENROUTER_API_KEY` and `ENGINE_PASSWORD` in Railway's
+variables. The Vercel engine site points at it through `VITE_ENGINE_URL` (or per browser, via
+the Connect dialog in the nav).
+
+`export-ui` still writes a static JSON snapshot of any database for offline inspection.
 
 ## How a run works
 

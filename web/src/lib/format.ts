@@ -64,3 +64,24 @@ export function roundStarts(run: Run) {
   });
   return starts;
 }
+
+export const agentModel = (id: string) => id.split("::")[0];
+export const agentPersona = (id: string) => id.split("::")[1] ?? "";
+
+export function usdCost(x: number | null | undefined) {
+  if (x == null) return "n/a";
+  if (x === 0) return "$0";
+  return x < 0.01 ? `$${x.toFixed(4)}` : `$${x.toFixed(2)}`;
+}
+
+export function clock(iso: string) {
+  return new Date(iso).toISOString().slice(11, 19);
+}
+
+export function ago(iso: string, now = Date.now()) {
+  const s = Math.round((now - new Date(iso).getTime()) / 1000);
+  if (s < 60) return `${s}s ago`;
+  if (s < 3600) return `${Math.round(s / 60)}m ago`;
+  if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+  return `${Math.round(s / 86400)}d ago`;
+}

@@ -73,11 +73,16 @@ export default function CountUp({
     [maxDecimals, separator]
   );
 
+  // Set the starting text once; later `to` changes animate from the current value instead of
+  // snapping back to `from` (local change: live terminal prices update many times a second).
+  const started = useRef(false);
   useEffect(() => {
-    if (ref.current) {
+    if (ref.current && !started.current) {
       ref.current.textContent = formatValue(direction === 'down' ? to : from);
     }
-  }, [from, to, direction, formatValue]);
+    started.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formatValue]);
 
   useEffect(() => {
     if (isInView && startWhen) {

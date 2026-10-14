@@ -79,14 +79,6 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px rgba(57, 135, 229, 0.45);
 }
 
-select {
-  background: var(--color-surface-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 13px;
-}
 
 /* faint grid texture behind sections */
 .grid-bg {
@@ -100,4 +92,36 @@ select {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Text inputs and selects share one look. In a layer so Tailwind utilities still override. */
+@layer components {
+  .field,
+  select {
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-2);
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    outline: none;
+  }
+  .field {
+    display: block;
+    width: 100%;
+  }
+  .field:focus,
+  select:focus {
+    border-color: color-mix(in srgb, var(--color-engine) 70%, transparent);
+  }
+  textarea.field {
+    resize: vertical;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

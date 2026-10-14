@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev:demo": "vite --mode demo",
+    "build": "tsc -b && vite build && node scripts/check-engine-bundle.mjs dist",
+    "build:demo": "tsc -b && VITE_SITE=demo vite build --outDir dist-demo",
     "lint": "eslint .",
     "preview": "vite preview"
   },

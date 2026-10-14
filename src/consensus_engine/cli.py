@@ -307,7 +307,12 @@ def _has_runs(db: Path) -> bool:
 # --------------------------------------------------------------------------- serve
 
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
-DEV_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
+# Local dev servers plus the deployed engine UI; add more with ENGINE_CORS_ORIGINS.
+DEV_ORIGINS = (
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://consensus-engine-rose.vercel.app",
+)
 
 
 def cmd_serve(args) -> int:

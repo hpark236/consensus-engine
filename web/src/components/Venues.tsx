@@ -23,7 +23,7 @@ export function Venues({ data }: { data: EngineExport }) {
   return (
     <Section
       id="venues"
-      kicker="04 / Cross-venue"
+      kicker="Markets"
       title="Engine vs Polymarket vs Kalshi"
       intro={
         <>
