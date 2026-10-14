@@ -8,12 +8,14 @@ consensus-engine snapshot [--question ID]
 consensus-engine compare <question_id>
 consensus-engine import-markets [--source both]
 consensus-engine export-ui [--db PATH] [--out web/public/data/engine.json]
+consensus-engine serve [--host 127.0.0.1] [--port 8000]       # engine server for the web UI
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import os
 import sys
 import textwrap
 from pathlib import Path
@@ -109,6 +111,21 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("--db", type=Path, help=f"default: {DEFAULT_DB} if it has runs, else {MOCK_DB}")
     ex.add_argument("--out", type=Path, default=Path("web/public/data/engine.json"))
     ex.add_argument("--config-dir", type=Path, default=Path("config"))
+
+    sv = sub.add_parser("serve", help="run the engine server behind the web terminal")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    sv.add_argument("--db", type=Path, default=Path(os.environ.get("ENGINE_DB", DEFAULT_DB)))
+    sv.add_argument("--config-dir", type=Path, default=Path("config"))
+    sv.add_argument("--questions-dir", type=Path, default=Path("questions"))
+    sv.add_argument(
+        "--static", type=Path, default=Path("web/dist"), help="built web UI to serve, if present"
+    )
+    sv.add_argument(
+        "--insecure-no-password",
+        action="store_true",
+        help="allow a non-local --host without ENGINE_PASSWORD (not recommended)",
+    )
     return parser
 
 
@@ -135,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_resolve(args)
         if args.command == "export-ui":
             return cmd_export_ui(args)
+        if args.command == "serve":
+            return cmd_serve(args)
         return COMMANDS[args.command](args)
     except (CLIError, StoreError, ValueError, MarketDataError) as e:
         print(f"error: {e}", file=sys.stderr)
@@ -283,6 +302,49 @@ def _has_runs(db: Path) -> bool:
 
     with Store(db).session() as s:
         return s.exec(select(RunRow).limit(1)).first() is not None
+
+
+# --------------------------------------------------------------------------- serve
+
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
+DEV_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
+
+
+def cmd_serve(args) -> int:
+    import uvicorn
+
+    from consensus_engine.server import create_app
+
+    load_dotenv()
+    password = os.environ.get("ENGINE_PASSWORD") or None
+    if args.host not in LOCAL_HOSTS and not password and not args.insecure_no_password:
+        raise CLIError(
+            f"refusing to listen on {args.host} without ENGINE_PASSWORD: anyone who can reach "
+            "it could launch runs on your OpenRouter key"
+        )
+    if args.db.resolve() == MOCK_DB.resolve():
+        raise CLIError("the engine server serves live data only; mock.sqlite is for the CLI")
+    extra = os.environ.get("ENGINE_CORS_ORIGINS", "")
+    origins = DEV_ORIGINS + tuple(o.strip() for o in extra.split(",") if o.strip())
+    try:
+        app = create_app(
+            db_path=args.db,
+            config_dir=args.config_dir,
+            questions_dir=args.questions_dir,
+            password=password,
+            cors_origins=origins,
+            static_dir=args.static,
+            snapshot_hours=float(os.environ.get("ENGINE_SNAPSHOT_HOURS", "0")),
+            daily_budget_usd=float(os.environ.get("ENGINE_DAILY_BUDGET_USD", "10")),
+        )
+    except RuntimeError as e:
+        raise CLIError(str(e)) from e
+    where = f"http://{args.host}:{args.port}"
+    print(f"consensus-engine server on {where}  db={args.db}  auth={'on' if password else 'off'}")
+    if (args.static / "index.html").exists():
+        print(f"Web UI: {where}/")
+    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    return EXIT_OK
 
 
 # --------------------------------------------------------------------------- resolve

@@ -8,10 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.143.0",
     "httpx>=0.28.1",
     "pydantic>=2.14.1",
     "pyyaml>=6.0.3",
     "sqlmodel>=0.0.48",
+    "uvicorn>=0.54.0",
 ]
 
 [project.scripts]
@@ -30,6 +32,8 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# starlette's TestClient warns that it will move to httpx2; the tests still use httpx.
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
 
 [tool.ruff]
 line-length = 100

@@ -20,6 +20,7 @@ from consensus_engine.scoring import calibration_buckets
 from consensus_engine.store import (
     AgentRow,
     ExternalScoreRow,
+    PositionRow,
     QuestionRow,
     ResolutionRow,
     RunScoreRow,
@@ -27,7 +28,7 @@ from consensus_engine.store import (
     as_utc,
 )
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def _iso(dt: datetime | None) -> str | None:
@@ -46,6 +47,9 @@ def build_export(store: Store, config: EngineConfig, db_path: str) -> dict:
         resolutions = {r.question_id: r for r in sess.exec(select(ResolutionRow))}
         run_scores = list(sess.exec(select(RunScoreRow)))
         ext_scores = list(sess.exec(select(ExternalScoreRow)))
+        positions: dict[str, list[PositionRow]] = {}
+        for pos in sess.exec(select(PositionRow)):
+            positions.setdefault(pos.run_id, []).append(pos)
 
     runs_out: dict[str, dict] = {}
     q_out = []
@@ -73,6 +77,7 @@ def build_export(store: Store, config: EngineConfig, db_path: str) -> dict:
         )
         for run in runs:
             providers.add(run.provider)
+            run_settings = json.loads(run.settings_json or "{}")
             runs_out[run.id] = {
                 "id": run.id,
                 "question_id": q.id,
@@ -90,7 +95,23 @@ def build_export(store: Store, config: EngineConfig, db_path: str) -> dict:
                 "excluded_agents": json.loads(run.excluded_agents_json),
                 "cost_usd": _r(run.cost_usd, 6),
                 "llm_calls": run.llm_calls,
+                "cached_calls": run.cached_calls,
+                "rounds": run_settings.get("simulation", {}).get("rounds"),
+                "kelly_fraction": run_settings.get("market", {}).get("kelly_fraction"),
+                "budget_usd": run_settings.get("budget", {}).get("max_usd_per_run"),
+                "failures": json.loads(run.failures_json or "[]"),
                 "price_path": [_r(p) for p in json.loads(run.price_path_json)],
+                "positions": [
+                    {
+                        "agent_id": x.agent_id,
+                        "yes_shares": _r(x.yes_shares, 3),
+                        "no_shares": _r(x.no_shares, 3),
+                        "cost_paid": _r(x.cost_paid, 3),
+                        "settled": x.settled,
+                        "payout": _r(x.payout, 3),
+                    }
+                    for x in positions.get(run.id, [])
+                ],
                 "forecasts": [
                     {
                         "agent_id": f.agent_id,
@@ -102,6 +123,9 @@ def build_export(store: Store, config: EngineConfig, db_path: str) -> dict:
                         "rationale": f.rationale,
                         "market_price_seen": _r(f.market_price_seen),
                         "leakage_flag": f.leakage_flag,
+                        "reasoning": f.reasoning,
+                        "cost_usd": _r(f.cost_usd, 6),
+                        "created_at": _iso(f.created_at),
                     }
                     for f in store.forecasts_for_run(run.id)
                 ],
@@ -114,6 +138,12 @@ def build_export(store: Store, config: EngineConfig, db_path: str) -> dict:
                         "cost": _r(t.cost, 3),
                         "price_before": _r(t.price_before),
                         "price_after": _r(t.price_after),
+                        "belief": _r(t.belief),
+                        "bankroll_before": _r(t.bankroll_before, 3),
+                        "full_kelly": _r(t.full_kelly),
+                        "stake": _r(t.stake, 3),
+                        "capped_at_belief": t.capped_at_belief,
+                        "created_at": _iso(t.created_at),
                     }
                     for t in sorted(store.trades_for_run(run.id), key=lambda t: t.id or 0)
                 ],
