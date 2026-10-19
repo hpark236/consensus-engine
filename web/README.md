@@ -8,6 +8,8 @@ npm run dev          # engine site; /api proxied to a local `consensus-engine se
 npm run dev:demo     # demo site (scripted engine in src/demo, no server needed)
 npm run build        # engine site -> dist/, then checks the bundle has no demo content
 npm run build:demo   # demo site -> dist-demo/
+npm run deploy       # engine site -> consensus-engine-rose.vercel.app
+npm run deploy:demo  # demo site   -> consensus-engine-demo.vercel.app (VITE_SITE=demo set on that project)
 ```
 
 The data source is chosen at build time through the `@source` alias in `vite.config.ts`:

@@ -9,7 +9,9 @@
     "build": "tsc -b && vite build && node scripts/check-engine-bundle.mjs dist",
     "build:demo": "tsc -b && VITE_SITE=demo vite build --outDir dist-demo",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "vercel deploy --prod --yes",
+    "deploy:demo": "VERCEL_ORG_ID=team_e00Dv1bdzrMkCChapkM8ILcr VERCEL_PROJECT_ID=prj_BF0VrO4V13NMnNx1ACjzn9yAiea4 vercel deploy --prod --yes"
   },
   "dependencies": {
     "motion": "^12.23.12",
