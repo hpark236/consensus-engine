@@ -6,6 +6,7 @@ consensus-engine link-search "<query>" [--question ID]   # read-only market data
 consensus-engine link-add <question_id> polymarket|kalshi <market_id>
 consensus-engine snapshot [--question ID]
 consensus-engine compare <question_id>
+consensus-engine xvenue [--only ID|GROUP]
 consensus-engine import-markets [--source both]
 consensus-engine export-ui [--db PATH] [--out web/public/data/engine.json]
 consensus-engine serve [--host 127.0.0.1] [--port 8000]       # engine server for the web UI
@@ -99,6 +100,17 @@ def build_parser() -> argparse.ArgumentParser:
     cp.add_argument("question_id")
     _common(cp)
 
+    xv = sub.add_parser("xvenue", help="live Polymarket vs Kalshi prices on events both list")
+    xv.add_argument("--pairs", type=Path, default=Path("config/crossvenue.yaml"))
+    xv.add_argument("--only", action="append", help="pair id or group (repeatable)")
+    xv.add_argument("--all", action="store_true", help="also show outcomes priced under 2%%")
+    xv.add_argument("--json", type=Path, help="also write the full report as JSON")
+    xv.add_argument("--no-save", action="store_true", help="do not store the observed quotes")
+    xv.add_argument(
+        "--gamma-only", action="store_true", help="skip the CLOB book refresh (faster, may lag)"
+    )
+    _common(xv)
+
     im = sub.add_parser("import-markets", help="write open binary markets as candidate questions")
     im.add_argument("--source", choices=["both", *md.VENUES], default="both")
     im.add_argument("--limit", type=int, default=25, help="max candidates per venue")
@@ -139,6 +151,7 @@ COMMANDS = {
     "link-add": md.cmd_link_add,
     "snapshot": md.cmd_snapshot,
     "compare": md.cmd_compare,
+    "xvenue": md.cmd_xvenue,
     "import-markets": md.cmd_import_markets,
 }
 

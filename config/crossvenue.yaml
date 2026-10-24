@@ -1,0 +1,379 @@
+# Event pairs listed on both Polymarket and Kalshi, for `consensus-engine xvenue`.
+#
+# Each entry was found by searching both venues and checked side by side on 2026-10-25: same
+# event, same outcome set, resolution rules close enough to compare prices (differences in the
+# note). This file is a measurement list only. It does not link markets to engine questions:
+# links are saved only through `link-search` / `link-add` after explicit confirmation.
+#
+# kalshi:      Kalshi event ticker (GET /events/{ticker})
+# polymarket:  Polymarket event slug (Gamma GET /events?slug=)
+# outcomes:    optional Kalshi ticker suffix -> Polymarket outcome title; only these compared
+# match:       name (default) or prefix (Kalshi labels teams by city)
+# aliases:     Kalshi label -> Polymarket label where the name rules cannot pair them
+#
+# Elections: Kalshi settles on the party/candidate sworn in (early determination on a consensus of
+# media calls); Polymarket on the election winner including run-offs. They differ only in edge
+# cases such as a winner who dies or withdraws before taking office.
+#
+# Polymarket charged no trading fee on these markets when checked (feeType zero_fees).
+
+polymarket_fee_rate: 0.0
+pairs:
+- id: governor-al-2026
+  group: us-governor
+  kalshi: GOVPARTYAL-26
+  polymarket: alabama-governor-winner-2026
+- id: senate-ar-2026
+  group: us-senate
+  kalshi: SENATEAR-26
+  polymarket: arkansas-senate-election-winner
+- id: governor-ar-2026
+  group: us-governor
+  kalshi: GOVPARTYAR-26
+  polymarket: arkansas-governor-winner-2026
+  aliases:
+    Fred Love: Fredrick Love (D)
+- id: governor-az-2026
+  group: us-governor
+  kalshi: GOVPARTYAZ-26
+  polymarket: arizona-governor-winner-2026
+- id: senate-co-2026
+  group: us-senate
+  kalshi: SENATECO-26
+  polymarket: colorado-senate-election-winner
+- id: governor-co-2026
+  group: us-governor
+  kalshi: GOVPARTYCO-26
+  polymarket: colorado-governor-winner-2026
+- id: governor-ct-2026
+  group: us-governor
+  kalshi: GOVPARTYCT-26
+  polymarket: connecticut-governor-winner-2026
+- id: senate-de-2026
+  group: us-senate
+  kalshi: SENATEDE-26
+  polymarket: delaware-senate-election-winner
+- id: senate-fl-2026-special
+  group: us-senate
+  kalshi: SENATEFLS-26
+  polymarket: florida-senate-election-winner
+- id: governor-fl-2026
+  group: us-governor
+  kalshi: GOVPARTYFL-26
+  polymarket: florida-governor-winner-2026
+- id: senate-ga-2026
+  group: us-senate
+  kalshi: SENATEGA-26
+  polymarket: georgia-senate-election-winner
+- id: governor-ga-2026
+  group: us-governor
+  kalshi: GOVPARTYGA-26
+  polymarket: georgia-governor-winner-2026
+- id: governor-hi-2026
+  group: us-governor
+  kalshi: GOVPARTYHI-26
+  polymarket: hawaii-governor-winner-2026
+- id: senate-ia-2026
+  group: us-senate
+  kalshi: SENATEIA-26
+  polymarket: iowa-senate-election-winner
+- id: governor-ia-2026
+  group: us-governor
+  kalshi: GOVPARTYIA-26
+  polymarket: iowa-governor-winner-2026
+- id: senate-id-2026
+  group: us-senate
+  kalshi: SENATEID-26
+  polymarket: idaho-senate-election-winner
+- id: governor-id-2026
+  group: us-governor
+  kalshi: GOVPARTYID-26
+  polymarket: idaho-governor-winner-2026
+- id: senate-il-2026
+  group: us-senate
+  kalshi: SENATEIL-26
+  polymarket: illinois-senate-election-winner
+- id: governor-il-2026
+  group: us-governor
+  kalshi: GOVPARTYIL-26
+  polymarket: illinois-governor-winner-2026
+- id: senate-ks-2026-special
+  group: us-senate
+  kalshi: SENATEKS-26
+  polymarket: kansas-senate-election-winner
+- id: senate-ma-2026
+  group: us-senate
+  kalshi: SENATEMA-26
+  polymarket: massachusetts-senate-election-winner
+- id: governor-ma-2026
+  group: us-governor
+  kalshi: GOVPARTYMA-26
+  polymarket: massachusetts-governor-winner-2026
+  aliases:
+    Mike Minogue: Michael Minogue (R)
+- id: governor-md-2026
+  group: us-governor
+  kalshi: GOVPARTYMD-26
+  polymarket: maryland-governor-winner-2026
+- id: senate-me-2026
+  group: us-senate
+  kalshi: SENATEME-26
+  polymarket: maine-senate-election-winner
+- id: governor-me-2026
+  group: us-governor
+  kalshi: GOVPARTYME-26
+  polymarket: maine-governor-winner-2026
+- id: senate-mi-2026
+  group: us-senate
+  kalshi: SENATEMI-26
+  polymarket: michigan-senate-election-winner
+- id: governor-mi-2026
+  group: us-governor
+  kalshi: GOVPARTYMI-26
+  polymarket: michigan-governor-winner-2026
+  aliases:
+    Mike Duggan: Independent
+- id: senate-mn-2026
+  group: us-senate
+  kalshi: SENATEMN-26
+  polymarket: minnesota-senate-election-winner
+- id: governor-mn-2026
+  group: us-governor
+  kalshi: GOVPARTYMN-26
+  polymarket: minnesota-governor-winner-2026
+- id: senate-ms-2026-special
+  group: us-senate
+  kalshi: SENATEMS-26
+  polymarket: mississippi-senate-election-winner
+- id: senate-mt-2026
+  group: us-senate
+  kalshi: SENATEMT-26
+  polymarket: montana-senate-election-winner
+  aliases:
+    Seth Bodnar: Independent
+- id: senate-nc-2026
+  group: us-senate
+  kalshi: SENATENC-26
+  polymarket: north-carolina-senate-election-winner
+- id: senate-ne-2026
+  group: us-senate
+  kalshi: SENATENE-26
+  polymarket: nebraska-senate-election-winner
+  aliases:
+    Dan Osborn: Independent
+- id: governor-ne-2026
+  group: us-governor
+  kalshi: GOVPARTYNE-26
+  polymarket: nebraska-governor-winner-2026
+- id: senate-nh-2026
+  group: us-senate
+  kalshi: SENATENH-26
+  polymarket: new-hampshire-senate-election-winner
+- id: senate-nj-2026
+  group: us-senate
+  kalshi: SENATENJ-26
+  polymarket: new-jersey-senate-election-winner
+- id: senate-nm-2026
+  group: us-senate
+  kalshi: SENATENM-26
+  polymarket: new-mexico-senate-election-winner
+- id: governor-nm-2026
+  group: us-governor
+  kalshi: GOVPARTYNM-26
+  polymarket: new-mexico-governor-winner-2026
+  aliases:
+    Greggory D. Hull: Gregg Hull (R)
+- id: governor-nv-2026
+  group: us-governor
+  kalshi: GOVPARTYNV-26
+  polymarket: nevada-governor-winner-2026
+- id: governor-ny-2026
+  group: us-governor
+  kalshi: GOVPARTYNY-26
+  polymarket: new-york-governor-winner-2026
+- id: senate-oh-2026-special
+  group: us-senate
+  kalshi: SENATEOHS-26
+  polymarket: ohio-senate-election-winner
+- id: governor-oh-2026
+  group: us-governor
+  kalshi: GOVPARTYOH-26
+  polymarket: ohio-governor-winner-2026
+- id: senate-ok-2026
+  group: us-senate
+  kalshi: SENATEOK-26
+  polymarket: oklahoma-senate-election-winner
+- id: governor-ok-2026
+  group: us-governor
+  kalshi: GOVPARTYOK-26
+  polymarket: oklahoma-governor-winner-2026
+- id: senate-or-2026
+  group: us-senate
+  kalshi: SENATEOR-26
+  polymarket: oregon-senate-election-winner
+- id: governor-or-2026
+  group: us-governor
+  kalshi: GOVPARTYOR-26
+  polymarket: oregon-governor-winner-2026
+- id: governor-pa-2026
+  group: us-governor
+  kalshi: GOVPARTYPA-26
+  polymarket: pennsylvania-governor-winner-2026
+- id: senate-ri-2026
+  group: us-senate
+  kalshi: SENATERI-26
+  polymarket: rhode-island-senate-election-winner
+- id: governor-ri-2026
+  group: us-governor
+  kalshi: GOVPARTYRI-26
+  polymarket: rhode-island-governor-winner-2026
+  aliases:
+    Ken Block: Independent
+- id: senate-sc-2026
+  group: us-senate
+  kalshi: SENATESC-26
+  polymarket: south-carolina-senate-election-winner
+- id: governor-sc-2026
+  group: us-governor
+  kalshi: GOVPARTYSC-26
+  polymarket: south-carolina-governor-winner-2026
+- id: senate-sd-2026
+  group: us-senate
+  kalshi: SENATESD-26
+  polymarket: south-dakota-senate-election-winner
+- id: governor-sd-2026
+  group: us-governor
+  kalshi: GOVPARTYSD-26
+  polymarket: south-dakota-governor-winner-2026
+- id: senate-tn-2026
+  group: us-senate
+  kalshi: SENATETN-26
+  polymarket: tennessee-senate-election-winner
+- id: governor-tn-2026
+  group: us-governor
+  kalshi: GOVPARTYTN-26
+  polymarket: tennessee-governor-winner-2026
+- id: senate-tx-2026
+  group: us-senate
+  kalshi: SENATETX-26
+  polymarket: texas-senate-election-winner
+- id: governor-tx-2026
+  group: us-governor
+  kalshi: GOVPARTYTX-26
+  polymarket: texas-governor-winner-2026
+- id: senate-va-2026
+  group: us-senate
+  kalshi: SENATEVA-26
+  polymarket: virginia-senate-election-winner
+- id: governor-vt-2026
+  group: us-governor
+  kalshi: GOVPARTYVT-26
+  polymarket: vermont-governor-winner-2026
+- id: governor-wi-2026
+  group: us-governor
+  kalshi: GOVPARTYWI-26
+  polymarket: wisconsin-governor-winner-2026
+- id: senate-wv-2026
+  group: us-senate
+  kalshi: SENATEWV-26
+  polymarket: west-virginia-senate-election-winner
+- id: senate-wy-2026
+  group: us-senate
+  kalshi: SENATEWY-26
+  polymarket: wyoming-senate-election-winner
+- id: governor-wy-2026
+  group: us-governor
+  kalshi: GOVPARTYWY-26
+  polymarket: wyoming-governor-winner-2026
+- id: senate-ky-2026
+  group: us-senate
+  kalshi: SENATELA-26
+  polymarket: kentucky-senate-election-winner
+  note: Kalshi lists the Kentucky race under the ticker SENATELA-26 (its title says Kentucky).
+- id: governor-ak-2026
+  group: us-governor
+  kalshi: KXGOVAK-26
+  polymarket: alaska-governor-election-winner
+  aliases:
+    Dave Bronson: David Bronson
+    Matthew Claman: Matt Claman
+- id: governor-ca-2026
+  group: us-governor
+  kalshi: GOVPARTYCA-26
+  polymarket: california-governor-election-2026
+- id: house-control-2026
+  group: us-control
+  kalshi: CONTROLH-2026
+  polymarket: which-party-will-win-the-house-in-2026
+  note: Kalshi settles on control of the chamber when the new Congress convenes; Polymarket on the post-election
+    result.
+- id: senate-control-2026
+  group: us-control
+  kalshi: CONTROLS-2026
+  polymarket: which-party-will-win-the-senate-in-2026
+  note: Kalshi settles on control of the chamber (VP tiebreak counts); Polymarket on the post-election
+    result.
+- id: fed-2026-10
+  group: fed
+  kalshi: KXFEDDECISION-26OCT
+  polymarket: fed-decision-in-october-20260617190323537
+  outcomes: &id001
+    C26: 50+ bps decrease
+    C25: 25 bps decrease
+    H0: No change
+    H25: 25 bps increase
+    H26: 50+ bps increase
+  note: Polymarket rounds an off-grid move up to the next 25 bp bracket; Kalshi's cancellation rule resolves
+    to maintains. Same event otherwise.
+- id: fed-2026-12
+  group: fed
+  kalshi: KXFEDDECISION-26DEC
+  polymarket: fed-decision-in-december-20260729232808632
+  outcomes: *id001
+  note: Same bracket mapping as October.
+- id: nba-2027
+  group: sports
+  match: prefix
+  kalshi: KXNBA-27
+  polymarket: nba-2027-champion
+  note: Kalshi labels teams by city; matched by prefix.
+- id: nfl-2027
+  group: sports
+  match: prefix
+  kalshi: KXSB-27
+  polymarket: pro-football-2027-champion-20260729185915366
+  note: Kalshi labels teams by city; matched by prefix.
+- id: mlb-2026
+  group: sports
+  match: prefix
+  kalshi: KXMLB-26
+  polymarket: mlb-world-series-champion-2026
+  note: World Series in progress; matched by prefix.
+- id: ballon-dor-2026
+  group: sports
+  kalshi: KXBALLONDOR-26
+  polymarket: ballon-dor-winner-2026
+- id: president-2028
+  group: '2028'
+  kalshi: KXPRESPERSON-28
+  polymarket: presidential-election-winner-2028
+  note: Kalshi lists more fringe names; only names on both venues are compared.
+- id: dem-nominee-2028
+  group: '2028'
+  kalshi: KXPRESNOMD-28
+  polymarket: democratic-presidential-nominee-2028
+- id: gop-nominee-2028
+  group: '2028'
+  kalshi: KXPRESNOMR-28
+  polymarket: republican-presidential-nominee-2028
+- id: israel-pm
+  group: world
+  kalshi: KXISRAELPM-26OCT27
+  polymarket: who-will-be-the-next-prime-minister-of-israel-after-the-next-election
+  note: 'Kalshi: PM after the 2026 election, before Oct 27 2027. Polymarket: PM after the next election.
+    Same in practice unless the election slips past Kalshi''s date.'
+- id: oscar-picture-2027
+  group: culture
+  kalshi: KXOSCARPIC-27
+  polymarket: oscars-2027-best-picture-winner-20260727173620857
+  note: Matched by film title; two titles differ in wording between venues (Cliff Booth, Fatherland).

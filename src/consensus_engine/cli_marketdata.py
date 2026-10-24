@@ -5,6 +5,7 @@ import-markets. Sources are built through `SOURCE_FACTORY` so tests can inject f
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -12,6 +13,14 @@ from pathlib import Path
 from consensus_engine.config import Settings, load_config
 from consensus_engine.marketdata.base import MarketDataSource
 from consensus_engine.marketdata.compare import build_comparisons, format_comparison
+from consensus_engine.marketdata.crossvenue import (
+    CrossVenueFetcher,
+    compare_all,
+    format_report,
+    load_pairs,
+    report_json,
+    report_quotes,
+)
 from consensus_engine.marketdata.http import HTTPCache
 from consensus_engine.marketdata.importer import import_markets
 from consensus_engine.marketdata.kalshi import KalshiSource
@@ -38,6 +47,7 @@ def make_sources(
 
 
 SOURCE_FACTORY: Callable[[Settings, tuple[str, ...]], dict[str, MarketDataSource]] = make_sources
+XVENUE_FACTORY: Callable[[], CrossVenueFetcher] = CrossVenueFetcher
 
 
 async def close_all(sources: dict[str, MarketDataSource]) -> None:
@@ -200,6 +210,36 @@ def cmd_compare(args) -> int:
         print(format_comparison(c))
         print()
     return 0
+
+
+# --------------------------------------------------------------------------- xvenue
+
+
+def cmd_xvenue(args) -> int:
+    settings = load_config(args.config_dir).settings
+    pairs = load_pairs(args.pairs)
+    fetcher = XVENUE_FACTORY()
+
+    async def go():
+        try:
+            return await compare_all(
+                fetcher, pairs, only=set(args.only or []) or None, use_clob=not args.gamma_only
+            )
+        finally:
+            await fetcher.aclose()
+
+    report = asyncio.run(go())
+    print(format_report(report, show_all=args.all))
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(report_json(report), indent=1))
+        print(f"\nwrote {args.json}")
+    if not args.no_save:
+        quotes = report_quotes(report)
+        if quotes:
+            open_store(args.db, settings).save_quotes(quotes, phase="xvenue")
+            print(f"stored {len(quotes)} quotes (phase xvenue) in {args.db}")
+    return 0 if not any(e.error for e in report.events) else 4
 
 
 # --------------------------------------------------------------------------- import-markets
