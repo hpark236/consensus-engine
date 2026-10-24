@@ -1,5 +1,5 @@
 import { SourceError, type EngineSource } from "./source";
-import type { EngineEvent, EngineExport, Health, NewQuestion, RunRequest } from "./types";
+import type { EngineEvent, EngineExport, Health, NewQuestion, RunRequest, XVenueReport } from "./types";
 
 // Engine server URL: per-viewer override (Connect dialog), else the build default, else the
 // page's own origin (when the engine server serves this UI itself).
@@ -83,6 +83,7 @@ export const source: EngineSource = {
   addQuestion: (q: NewQuestion) => call<{ id: string }>("/api/questions", { method: "POST", body: JSON.stringify(q) }),
   resolve: (id: string, outcome: boolean, note: string) =>
     call<{ agents_settled: number }>(`/api/questions/${encodeURIComponent(id)}/resolve`, { method: "POST", body: JSON.stringify({ outcome, note }) }),
+  xvenue: (refresh = false) => call<XVenueReport>(`/api/xvenue${refresh ? "?refresh=true" : ""}`),
 
   async follow(runId: string, onEvent: (e: EngineEvent) => void, signal: AbortSignal, after = 0) {
     const headers = new Headers();

@@ -336,3 +336,28 @@ def test_annualized_uses_capital_and_days():
     e = Edge("kalshi", gross=0.01, net=0.005, days=4.0)
     assert e.annualized == pytest.approx(0.005 / 0.995 * 365 / 4)
     assert Edge("kalshi", 0.01, -0.001, days=4.0).annualized is None
+
+
+def test_xvenue_endpoint_caches_and_stores(tmp_path, config_dir):
+    import shutil
+
+    from .test_server import make_client
+
+    cfg = tmp_path / "config"
+    shutil.copytree(config_dir, cfg)
+    (cfg / "crossvenue.yaml").write_text(json.dumps(PAIRS.model_dump()))
+    calls = []
+
+    def factory():
+        calls.append(1)
+        return make_fetcher()
+
+    client = make_client(tmp_path, cfg, fetchers=factory, password="pw")
+    assert client.get("/api/xvenue").status_code == 401
+    auth = {"Authorization": "Bearer pw"}
+    body = client.get("/api/xvenue", headers=auth).json()
+    assert body["summary"]["outcomes_compared"] == 2
+    assert body["events"][0]["outcomes"][0]["edge"]["buy_on"] in ("kalshi", "polymarket")
+    client.get("/api/xvenue", headers=auth)
+    assert len(calls) == 1  # second call inside the TTL reuses the report
+    assert len(Store(tmp_path / "live.sqlite").quotes("polymarket", "1")) == 1

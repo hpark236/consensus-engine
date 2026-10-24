@@ -44,6 +44,14 @@ from consensus_engine import __version__
 from consensus_engine.config import EngineConfig, Settings, load_config
 from consensus_engine.llm import Provider
 from consensus_engine.marketdata.base import MarketDataSource
+from consensus_engine.marketdata.crossvenue import (
+    CrossVenueFetcher,
+    compare_all,
+    load_pairs,
+    report_json,
+    report_quotes,
+)
+from consensus_engine.marketdata.http import MarketDataError
 from consensus_engine.marketdata.snapshot import snapshot_question
 from consensus_engine.models import Question, Resolution, utcnow
 from consensus_engine.runner import RunOverrides, RunRejected, execute_run, prepare_run
@@ -55,6 +63,8 @@ log = logging.getLogger(__name__)
 VENUES = ("polymarket", "kalshi")
 KEEPALIVE_S = 15.0
 KEEP_FINISHED = 10
+XVENUE_TTL_S = 60.0  # live cross-venue report reuse window
+XVENUE_STORE_EVERY_S = 900.0  # store observed quotes at most this often
 
 
 # --------------------------------------------------------------------------- providers
@@ -93,6 +103,7 @@ class OpenRouterFactory:
 
 
 SourceFactory = Callable[[Settings, tuple[str, ...]], dict[str, MarketDataSource]]
+FetcherFactory = Callable[[], CrossVenueFetcher]
 
 
 def default_sources(settings: Settings, names: tuple[str, ...]) -> dict[str, MarketDataSource]:
@@ -158,6 +169,12 @@ class Engine:
     providers: ProviderFactory
     sources: SourceFactory
     daily_budget_usd: float
+    fetchers: FetcherFactory = CrossVenueFetcher
+    xvenue: dict[str, Any] | None = None  # last report, with its monotonic timestamp
+    xvenue_at: float = -1e18
+    xvenue_stored_at: float = -1e18
+    xvenue_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    xvenue_error: str | None = None
     runs: dict[str, LiveRun] = field(default_factory=dict)
     active: str | None = None
     tasks: set[asyncio.Task] = field(default_factory=set)
@@ -239,11 +256,13 @@ def create_app(
     questions_dir: Path | None = Path("questions"),
     providers: ProviderFactory | None = None,
     sources: SourceFactory = default_sources,
+    fetchers: FetcherFactory = CrossVenueFetcher,
     password: str | None = None,
     cors_origins: tuple[str, ...] = (),
     static_dir: Path | None = None,
     snapshot_hours: float = 0.0,
     daily_budget_usd: float = 10.0,
+    warm_xvenue: bool = False,
 ) -> FastAPI:
     settings = load_config(config_dir).settings
     store = Store(db_path, max_quote_staleness_hours=settings.marketdata.max_quote_staleness_hours)
@@ -258,6 +277,7 @@ def create_app(
         providers=providers or OpenRouterFactory(db_path.parent / "llm_cache.sqlite"),
         sources=sources,
         daily_budget_usd=daily_budget_usd,
+        fetchers=fetchers,
     )
 
     @asynccontextmanager
@@ -265,6 +285,8 @@ def create_app(
         loop = None
         if snapshot_hours > 0:
             loop = asyncio.create_task(_snapshot_loop(engine, snapshot_hours))
+        if warm_xvenue and (engine.config_dir / "crossvenue.yaml").exists():
+            _spawn(engine, _refresh_xvenue(engine))
         yield
         if loop:
             loop.cancel()
@@ -435,6 +457,25 @@ def create_app(
         live.stop_requested = True
         return live.summary()
 
+    @app.get("/api/xvenue", dependencies=auth)
+    async def xvenue(refresh: bool = False) -> dict:
+        """Live Polymarket vs Kalshi comparison over config/crossvenue.yaml (read-only).
+
+        The last report is served immediately; when it is older than XVENUE_TTL_S (or a refresh
+        is asked for) a new one is fetched in the background. Only the very first call waits.
+        """
+        if engine.xvenue is None:
+            await _refresh_xvenue(engine)
+        else:
+            age = asyncio.get_running_loop().time() - engine.xvenue_at
+            if (age >= XVENUE_TTL_S or (refresh and age >= 10)) and not engine.xvenue_lock.locked():
+                _spawn(engine, _refresh_xvenue(engine))
+        if engine.xvenue is None:
+            raise HTTPException(502, engine.xvenue_error or "venue data unavailable")
+        age = asyncio.get_running_loop().time() - engine.xvenue_at
+        busy = engine.xvenue_lock.locked()
+        return {**engine.xvenue, "age_seconds": round(age, 1), "refreshing": busy}
+
     @app.get("/api/live", dependencies=auth)
     def live_run() -> dict | None:
         if engine.active:
@@ -472,6 +513,42 @@ def create_app(
             return FileResponse(root / "index.html")
 
     return app
+
+
+def _spawn(engine: Engine, coro) -> None:
+    task = asyncio.create_task(coro)
+    engine.tasks.add(task)
+    task.add_done_callback(engine.tasks.discard)
+
+
+async def _refresh_xvenue(engine: Engine) -> None:
+    async with engine.xvenue_lock:
+        loop = asyncio.get_running_loop()
+        if engine.xvenue is not None and loop.time() - engine.xvenue_at < 10:
+            return  # someone refreshed while we waited for the lock
+        path = engine.config_dir / "crossvenue.yaml"
+        if not path.exists():
+            engine.xvenue_error = f"no pairs file at {path}"
+            return
+        fetcher = engine.fetchers()
+        try:
+            report = await compare_all(fetcher, load_pairs(path))
+        except MarketDataError as e:
+            engine.xvenue_error = f"venue data unavailable: {e}"
+            return
+        except Exception as e:
+            log.exception("cross-venue refresh failed")
+            engine.xvenue_error = f"cross-venue refresh failed: {type(e).__name__}"
+            return
+        finally:
+            await fetcher.aclose()
+        now = loop.time()
+        if now - engine.xvenue_stored_at >= XVENUE_STORE_EVERY_S:
+            quotes = report_quotes(report)
+            if quotes:
+                engine.store.save_quotes(quotes, phase="xvenue")
+            engine.xvenue_stored_at = now
+        engine.xvenue, engine.xvenue_at, engine.xvenue_error = report_json(report), now, None
 
 
 def _trim(engine: Engine) -> None:

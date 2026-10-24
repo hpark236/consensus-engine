@@ -1,4 +1,4 @@
-import type { EngineEvent, EngineExport, Health, NewQuestion, RunRequest } from "./types";
+import type { EngineEvent, EngineExport, Health, NewQuestion, RunRequest, XVenueReport } from "./types";
 
 /**
  * Where the UI gets its data. The engine build talks to the engine server over HTTP; the demo
@@ -18,6 +18,8 @@ export interface EngineSource {
   live(): Promise<{ run_id: string; question_id: string; done: boolean } | null>;
   addQuestion(q: NewQuestion): Promise<{ id: string }>;
   resolve(questionId: string, outcome: boolean, note: string): Promise<{ agents_settled: number }>;
+  /** Polymarket vs Kalshi on the reviewed event pairs; `refresh` skips the server's reuse window. */
+  xvenue(refresh?: boolean): Promise<XVenueReport>;
 }
 
 export class SourceError extends Error {

@@ -3,6 +3,7 @@ import { Shell } from "./components/Shell";
 import { MonteCarloLab } from "./components/MonteCarloLab";
 import { TrackRecordPage } from "./components/TrackRecord";
 import { Venues } from "./components/Venues";
+import { CrossVenue } from "./components/CrossVenue";
 import { Empty, Page } from "./components/ui";
 import { DataProvider, useData } from "./lib/data";
 import { match, usePath, useTitle } from "./lib/router";
@@ -50,7 +51,12 @@ function Routes() {
 
 function MarketsPage({ data }: { data: NonNullable<ReturnType<typeof useData>["data"]> }) {
   useTitle("Markets");
-  return <Venues data={data} />;
+  return (
+    <>
+      <CrossVenue />
+      <Venues data={data} />
+    </>
+  );
 }
 
 function LabPage() {

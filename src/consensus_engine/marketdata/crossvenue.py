@@ -454,9 +454,11 @@ class CrossVenueFetcher:
         gamma: ReadOnlyHTTP | None = None,
         clob: ReadOnlyHTTP | None = None,
     ) -> None:
-        self.kalshi = kalshi or ReadOnlyHTTP(KALSHI_URL, rps=8)
-        self.gamma = gamma or ReadOnlyHTTP(GAMMA_URL, rps=4)
-        self.clob = clob or ReadOnlyHTTP(CLOB_URL, rps=8)
+        # Well under the published public limits (Kalshi basic tier 20 reads/s; Polymarket Gamma
+        # /events 50/s, CLOB /book 150/s), so a full pass over ~80 pairs takes seconds.
+        self.kalshi = kalshi or ReadOnlyHTTP(KALSHI_URL, rps=15)
+        self.gamma = gamma or ReadOnlyHTTP(GAMMA_URL, rps=15)
+        self.clob = clob or ReadOnlyHTTP(CLOB_URL, rps=30)
 
     async def aclose(self) -> None:
         for h in (self.kalshi, self.gamma, self.clob):
@@ -533,9 +535,14 @@ async def compare_pair(
         row.edge = top_edge(k, p, poly_fee_rate)
         if row.edge and k.settles and p.settles:
             row.edge.days = (max(k.settles, p.settles) - result.observed_at) / timedelta(days=1)
-        if row.edge and row.edge.net > 0:
-            await _size_edge(fetcher, row, poly_fee_rate)
         result.outcomes.append(row)
+    await asyncio.gather(
+        *(
+            _size_edge(fetcher, row, poly_fee_rate)
+            for row in result.outcomes
+            if row.edge and row.edge.net > 0
+        )
+    )
     return result
 
 
@@ -566,7 +573,7 @@ async def compare_all(
     *,
     only: set[str] | None = None,
     use_clob: bool = True,
-    concurrency: int = 6,
+    concurrency: int = 12,
 ) -> CrossVenueReport:
     sem = asyncio.Semaphore(concurrency)
     selected = [p for p in pairs.pairs if not only or p.id in only or p.group in only]

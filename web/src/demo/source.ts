@@ -2,7 +2,8 @@
 // "@source" alias (vite.config.ts). Runs "execute" by playing a scripted event stream.
 import { fold } from "../lib/runstate";
 import { SourceError, type EngineSource } from "../lib/source";
-import type { EngineEvent, EngineExport, NewQuestion, RunRequest } from "../lib/types";
+import type { EngineEvent, EngineExport, NewQuestion, RunRequest, XVenueReport } from "../lib/types";
+import recordedXVenue from "./xvenue-recorded.json";
 import { DEMO_SENTINEL } from "./script";
 import { buildWorld, recompute, runFromEvents, scriptedRun } from "./world";
 
@@ -119,5 +120,9 @@ export const source: EngineSource = {
     q.resolution = { outcome, resolved_at: new Date().toISOString() };
     recompute(w);
     return { agents_settled: new Set(q.run_ids.flatMap((id) => w.runs[id].positions.map((p) => p.agent_id))).size };
+  },
+  // Real venue prices, but a recorded snapshot (the demo has no engine server to fetch live).
+  async xvenue() {
+    return recordedXVenue as unknown as XVenueReport;
   },
 };

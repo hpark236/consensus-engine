@@ -323,3 +323,79 @@ export type EngineEvent =
   | (EventBase & { type: "round_finished"; round: number; price: number | null; spent_usd: number; n_trades: number })
   | (EventBase & { type: "agent_failed"; agent_id: string; round: number; error: string })
   | (EventBase & { type: "run_error"; error: string });
+
+// Live Polymarket vs Kalshi comparison (GET /api/xvenue). Prices are YES probabilities.
+export type XVenueLeg = {
+  market_id: string;
+  label: string;
+  bid: number | null;
+  ask: number | null;
+  mid: number | null;
+  bid_size: number | null;
+  ask_size: number | null;
+  depth: number | null;
+  volume: number | null;
+};
+
+export type XVenueEdge = {
+  buy_on: Venue;
+  gross: number;
+  net: number;
+  contracts: number | null;
+  profit_usd: number | null;
+  days: number | null;
+  annualized: number | null;
+};
+
+export type XVenueOutcome = {
+  label: string;
+  kalshi: XVenueLeg;
+  polymarket: XVenueLeg;
+  gap: number | null;
+  outside_spread: boolean;
+  edge: XVenueEdge | null;
+};
+
+export type XVenueEvent = {
+  id: string;
+  group: string;
+  title: string;
+  kalshi_title: string;
+  kalshi_event: string;
+  polymarket_event: string;
+  note: string;
+  error: string | null;
+  observed_at: string | null;
+  kalshi_sum_mid: number | null;
+  polymarket_sum_mid: number | null;
+  kalshi_unmatched: string[];
+  polymarket_unmatched: string[];
+  outcomes: XVenueOutcome[];
+};
+
+export type XVenueReport = {
+  observed_at: string;
+  polymarket_fee_rate: number;
+  kalshi_fee_rate: number;
+  /** Set by the demo build: a recorded snapshot, not a live fetch. */
+  recorded?: boolean;
+  summary: {
+    events: number;
+    events_failed: number;
+    outcomes_compared: number;
+    mean_abs_gap: number | null;
+    median_abs_gap: number | null;
+    p90_abs_gap: number | null;
+    max_abs_gap: number | null;
+    outside_spread: number;
+    crossed_gross: number;
+    crossed_after_fees: number;
+    executable_profit_usd: number;
+    crossed_material: number;
+    material_profit_usd: number;
+    polymarket_higher: number;
+    kalshi_higher: number;
+    mean_gap_by_price: { lo: number; hi: number; n: number; mean_gap: number | null }[];
+  };
+  events: XVenueEvent[];
+};

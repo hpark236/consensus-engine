@@ -353,6 +353,7 @@ def cmd_serve(args) -> int:
             cors_origins=origins,
             static_dir=args.static,
             snapshot_hours=float(os.environ.get("ENGINE_SNAPSHOT_HOURS", "0")),
+            warm_xvenue=True,
             daily_budget_usd=float(os.environ.get("ENGINE_DAILY_BUDGET_USD", "10")),
         )
     except RuntimeError as e:
